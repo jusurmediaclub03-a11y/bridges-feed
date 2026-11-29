@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي جسور الإعلام والاتصال — جامعة عمار ثليجي الأغواط</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* قاعدة الخط والواجهة السوداء الحمراء لنادي جسور الإعلام والاتصال */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #050505;
+      color: #fef2f2;
+      overflow-x: hidden;
+    }
+
+    /* طبقة الفيديو الثابتة في الخلفية التي لا تتحرك مع السكرول */
+    .fixed-bg-video-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #050505;
+    }
+
+    .fixed-bg-video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.03);
+      filter: contrast(1.06) saturate(1.1);
+    }
+
+    .fixed-bg-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(5, 5, 5, 0.90) 0%, rgba(127, 29, 29, 0.58) 52%, rgba(5, 5, 5, 0.88) 100%);
+      opacity: 0.82;
+      transition: background 0.3s ease, opacity 0.3s ease;
+    }
+
+    .fixed-bg-scrim-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.32);
+      transition: background-color 0.3s ease;
+    }
+
+    /* ضمان ظهور محتوى الموقع فوق طبقة الفيديو الثابتة */
+    header, #adminControlSlot, #top, main, footer, .fixed-logos-dock {
+      position: relative;
+      z-index: 10;
+    }
+
+    header.sticky {
+      position: sticky;
+      z-index: 40;
+    }
+
+    .fixed-logos-dock {
+      position: fixed;
+      z-index: 50;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.3); }
+      50% { box-shadow: 0 0 24px 2px rgba(220, 38, 38, 0.55); }
+    }
+
+    .anim-glow {
+      animation: pulseGlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      35% { opacity: 0.35; }
+      100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+    }
+
+    @keyframes revealFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .anim-float-soft {
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    .glass-glow-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.32) 0%, rgba(127, 29, 29, 0.22) 100%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(254, 202, 202, 0.18);
+    }
+
+    .glass-glow-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(254, 202, 202, 0.28), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .glass-glow-btn:hover::after {
+      animation: shimmerSweep 0.85s ease forwards;
+    }
+
+    .section-reveal-ready {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
+
+    .section-reveal-visible {
+      animation: revealFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-glow,
+      .anim-float-soft,
+      .section-reveal-ready,
+      .section-reveal-visible,
+      .glass-glow-btn::after {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    .fixed-logos-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: rgba(12, 6, 7, 0.94);
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .glass-glow-panel {
+      position: relative;
+      background: linear-gradient(145deg, rgba(28, 6, 9, 0.76) 0%, rgba(10, 4, 5, 0.86) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.88),
+        0 0 28px rgba(220, 38, 38, 0.2),
+        inset 0 1px 0 rgba(254, 202, 202, 0.16);
+    }
+
+    .glass-glow-btn:hover {
+      border-color: rgba(252, 165, 165, 0.78);
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.48), inset 0 1px 0 rgba(254, 202, 202, 0.28);
+    }
+
+    .interactive-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(248, 113, 113, 0.75);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.38);
+    }
+
+    .member-scroll-card,
+    .workshop-3d-card {
+      opacity: 1;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition:
+        opacity 0.16s ease-out,
+        transform 0.16s ease-out,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    [data-3d-style="helical"] .vertical-glass-card {
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    [data-3d-style="cylindrical"] .vertical-glass-card {
+      border-color: rgba(251, 146, 60, 0.55);
+      border-radius: 28px;
+    }
+
+    [data-3d-style="circular"] .vertical-glass-card {
+      border-color: rgba(244, 63, 94, 0.65);
+      border-radius: 36px;
+    }
+
+    .member-scroll-card.is-active-3d,
+    .workshop-3d-card.is-active-3d {
+      border-color: rgba(248, 113, 113, 0.85);
+      box-shadow: 0 26px 52px -12px rgba(239, 68, 68, 0.45), 0 0 32px rgba(239, 68, 68, 0.28);
+    }
+
+    .glass-glow-horizontal-list {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.75rem;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 3rem calc(50% - min(45vw, 210px));
+      perspective: 1800px;
+      transform-style: preserve-3d;
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(248, 113, 113, 0.75) transparent;
+    }
+
+    .glass-glow-horizontal-list:active {
+      cursor: grabbing;
+    }
+
+    .vertical-glass-card {
+      flex: 0 0 auto;
+      width: min(90vw, 420px);
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      scroll-snap-align: center;
+      user-select: none;
+      background: linear-gradient(155deg, rgba(32, 6, 10, 0.76) 0%, rgba(9, 3, 5, 0.88) 100%);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(220, 38, 38, 0.25),
+        inset 0 1px 0 rgba(254, 202, 202, 0.2);
+    }
+
+    #galleryPhotosScrollTrack .vertical-glass-card {
+      width: min(92vw, 450px);
+      min-height: 760px;
+    }
+
+    .vertical-glass-card.has-member-photo {
+      position: relative;
+      overflow: hidden;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .vertical-glass-card.has-member-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 3, 4, 0.62) 0%,
+        rgba(18, 5, 7, 0.78) 55%,
+        rgba(5, 5, 5, 0.9) 100%
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .vertical-glass-card.has-member-photo > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-smooth {
+      transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-smooth:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-smooth:active {
+      transform: scale(0.97);
+    }
+
+    body:not(.admin-active) .admin-only,
+    body:not(.admin-active) [id*="Upload"],
+    body:not(.admin-active) [id*="upload"],
+    body:not(.admin-active) .admin-photo-trigger,
+    body:not(.admin-active) input[type="file"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+
+    body.admin-active input[type="file"] {
+      pointer-events: auto !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-red-50 selection:bg-red-600/40 selection:text-red-100">
+
+  <!-- طبقة الفيديو الثابتة في الخلفية (لا يتحرك مع السكرول ويعيد نفسه تلقائياً) -->
+  <div id="fixedBgVideoLayer" class="fixed-bg-video-layer" aria-hidden="true">
+    <video
+      id="siteFixedBgVideo"
+      class="fixed-bg-video-element"
+      src="1000076244.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <div id="siteFixedGradientOverlay" class="fixed-bg-gradient-overlay"></div>
+    <div id="siteFixedScrimOverlay" class="fixed-bg-scrim-overlay"></div>
+  </div>
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="sticky top-0 z-40 border-b border-red-500/30 bg-black/75 backdrop-blur-xl shadow-[0_6px_30px_rgba(220,38,38,0.18)]">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="anim-glow flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-red-500/50 bg-gradient-to-br from-red-700/35 via-red-950/50 to-black transition-transform duration-300 group-hover:scale-105">
+            <img
+              id="clubLogoHeader"
+              src=""
+              alt="شعار نادي جسور الإعلام والاتصال - Bridges Media Club"
+              class="h-full w-full rounded-full object-cover"
+            />
+          </div>
+          <div>
+            <span class="block text-sm font-black text-red-50 sm:text-base">نادي جسور الإعلام والاتصال</span>
+            <p class="text-[11px] text-red-200/70">جامعة عمار ثليجي — الأغواط</p>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2 rounded-xl border border-red-500/35 bg-neutral-950 px-2.5 py-1.5" title="جامعة عمار ثليجي — الأغواط">
+          <img
+            id="uniLogoHeader"
+            src=""
+            alt="شعار جامعة عمار ثليجي الأغواط"
+            class="h-8 w-8 rounded-full object-cover border border-red-500/30 shrink-0 bg-red-950"
+          />
+          <span class="hidden sm:inline text-[11px] font-bold text-red-100">جامعة عمار ثليجي</span>
+        </div>
+      </div>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-2 text-xs font-bold">
+        <button type="button" data-target="about" class="nav-btn btn-smooth rounded-lg px-3 py-2 text-red-100/80 hover:bg-red-950/60 hover:text-red-200">التعريف</button>
+        <button type="button" data-target="announcements" onclick="document.getElementById('announcements')?.scrollIntoView({behavior:'smooth',block:'start'})" class="nav-btn btn-smooth rounded-lg px-3 py-2 text-red-100/80 hover:bg-red-950/60 hover:text-red-200">الإعلانات والدعوات</button>
+        <button type="button" data-target="membersScrollTrack" onclick="(document.getElementById('team')||document.getElementById('membersScrollTrack'))?.scrollIntoView({behavior:'smooth',block:'start'})" class="nav-btn btn-smooth rounded-lg px-3 py-2 text-red-100/80 hover:bg-red-950/60 hover:text-red-200">أعضاء المكتب</button>
+        <button type="button" data-target="workshops" class="nav-btn btn-smooth rounded-lg px-3 py-2 text-red-100/80 hover:bg-red-950/60 hover:text-red-200">الورشات التكوينية</button>
+        <button type="button" data-target="mediaGallery" class="nav-btn btn-smooth rounded-lg px-3 py-2 text-red-100/80 hover:bg-red-950/60 hover:text-red-200">المعرض السمعي البصري</button>
+        <button type="button" data-target="join" class="nav-btn btn-smooth rounded-lg bg-red-600/25 px-3 py-2 text-red-300 border border-red-500/40 hover:bg-red-600/35">انضم إلينا</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- شريط تحكم المشرف -->
+  <div id="adminControlSlot" class="mx-auto max-w-5xl px-4 pt-4 flex flex-wrap items-center justify-between gap-2">
+    <span class="text-xs font-bold text-red-200/75">لوحة التحكم الخاصة بإدارة المحتوى والطلبات</span>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="openSiteSettingsBtn" type="button" class="admin-only hidden btn-smooth rounded-xl border border-red-500/50 bg-black px-4 py-2 text-xs font-extrabold text-red-200 shadow-md shadow-red-950/60 hover:bg-red-600/30 hover:text-white">
+        إعدادات الموقع
+      </button>
+      <label class="admin-only hidden btn-smooth cursor-pointer rounded-xl border border-red-500/50 bg-black px-4 py-2 text-xs font-extrabold text-red-200 shadow-md shadow-red-950/60 hover:bg-red-600/30 hover:text-white">
+        استيراد ملف JSON
+        <input id="adminGlobalJsonInput" type="file" accept=".json,application/json" class="hidden" />
+      </label>
+      <button id="exportGlobalJsonBtn" type="button" class="admin-only hidden btn-smooth rounded-xl border border-red-500/50 bg-black px-4 py-2 text-xs font-extrabold text-red-200 shadow-md shadow-red-950/60 hover:bg-red-600/30 hover:text-white">
+        تصدير ملف JSON
+      </button>
+      <button id="toggleAdminModeBtn" type="button" aria-pressed="false" class="btn-smooth rounded-xl border border-red-500/50 bg-red-950/70 px-4 py-2 text-xs font-extrabold text-red-200 shadow-md shadow-red-950/60 hover:bg-red-600/30 hover:text-white">
+        وضع المشرف: مغلق
+      </button>
+    </div>
+  </div>
+
+  <!-- الواجهة الرئيسية -->
+  <section id="top" class="relative overflow-hidden border-b border-red-950/80 py-16 md:py-24">
+    <div class="anim-float-soft pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-red-700/20 blur-3xl"></div>
+    <div class="anim-float-soft pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-red-900/25 blur-3xl" style="animation-delay: 1.8s;"></div>
+
+    <div class="mx-auto max-w-5xl px-4 text-center">
+      <div class="mx-auto mb-6 flex items-center justify-center gap-6">
+        <img
+          id="clubLogoHero"
+          src=""
+          alt="شعار Bridges Media Club"
+          class="h-28 w-28 rounded-full border-2 border-red-500/45 object-cover select-none"
+        />
+        <img
+          id="uniLogoHero"
+          src=""
+          alt="شعار جامعة عمار ثليجي الأغواط"
+          class="h-28 w-28 rounded-full border-2 border-red-500/45 object-cover select-none"
+        />
+      </div>
+
+      <h1 class="text-3xl font-black leading-tight text-red-50 sm:text-5xl">
+        نادي جسور الإعلام والاتصال
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-red-100/80 sm:text-base">
+        مساحة جامعية للتكوين العملي، الصحافة الرقمية، السمعي البصري، وصناعة المحتوى الهادف الذي يربط طلبة جامعة عمار ثليجي بمحيطهم الإعلامي والمهني.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" data-target="about" class="nav-btn btn-smooth rounded-xl bg-red-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+          تعرف على النادي
+        </button>
+        <button type="button" data-target="announcements" onclick="document.getElementById('announcements')?.scrollIntoView({behavior:'smooth',block:'start'})" class="nav-btn btn-smooth rounded-xl border border-red-500/45 bg-red-950/50 px-5 py-3 text-sm font-bold text-red-100 hover:bg-red-950/70">
+          الإعلانات والدعوات
+        </button>
+        <button type="button" data-target="membersScrollTrack" onclick="(document.getElementById('team')||document.getElementById('membersScrollTrack'))?.scrollIntoView({behavior:'smooth',block:'start'})" class="nav-btn btn-smooth rounded-xl border border-red-900/80 bg-neutral-950 px-5 py-3 text-sm font-bold text-red-100 hover:bg-red-950/50">
+          أعضاء المكتب
+        </button>
+        <button type="button" data-target="mediaGallery" class="nav-btn btn-smooth rounded-xl border border-red-900/80 bg-neutral-950 px-5 py-3 text-sm font-bold text-red-100 hover:bg-red-950/50">
+          المعرض السمعي البصري
+        </button>
+        <button type="button" data-target="join" class="nav-btn btn-smooth rounded-xl border border-red-500/40 bg-red-950/40 px-5 py-3 text-sm font-bold text-red-200 hover:bg-red-950/60">
+          قدم طلب انضمام
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="mx-auto max-w-5xl px-4 py-12 space-y-12">
+
+    <!-- قسم التعريف -->
+    <section id="about" class="section-panel glass-glow-panel rounded-2xl p-6 sm:p-8">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-xl font-extrabold text-red-400">عن نادي جسور</h2>
+        <span class="text-xs text-red-200/60">رؤية ومهام</span>
+      </div>
+      <p id="aboutTextDisplay" class="text-sm leading-8 text-red-100/85">
+        يهدف نادي جسور الإعلام والاتصال إلى صقل مواهب الطلبة في مجالات التحرير الصحفي، التقديم الإعلامي، التصوير والمونتاج، وإدارة الحملات الاتصالية، من خلال ورشات تطبيقية وتغطيات حية داخل الجامعة وخارجها.
+      </p>
+    </section>
+
+    <!-- كلمة رئيس النادي وأعضاء المكتب التنفيذي -->
+    <section id="presidentWord" class="section-panel glass-glow-panel rounded-2xl p-6 sm:p-8">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-red-950/80 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-red-400">كلمة رئيس النادي</h2>
+          <p class="mt-1 text-xs font-bold text-red-200/80">جودي محمد وائل — رئيس نادي جسور الإعلام والاتصال</p>
+        </div>
+        <span class="rounded-lg border border-red-500/35 bg-red-950/60 px-3 py-1 text-xs font-bold text-red-200">كلمة القيادة</span>
+      </div>
+
+      <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+        <img
+          id="presidentWordAvatar"
+          src=""
+          alt="صورة جودي محمد وائل — رئيس نادي جسور الإعلام والاتصال"
+          class="h-24 w-24 rounded-2xl border-2 border-red-500/45 bg-neutral-900 object-cover object-top shadow-md shrink-0"
+          style="object-position: 50% 15%;"
+        />
+        <div class="flex-1 space-y-2">
+          <p id="presidentWordDisplay" class="text-sm leading-8 text-red-100/85">
+            أهلاً بكم في نادي جسور الإعلام والاتصال بجامعة عمار ثليجي بالأغواط. نسعى معاً لأن يكون الإعلام الجامعي جسراً حقيقياً بين الفكرة والمعرفة، وبين الطالب ومحيطه الأكاديمي والمهني، بروح المسؤولية والعمل الجماعي والابتكار.
+          </p>
+        </div>
+      </div>
+
+      <p id="logoStatusBanner" class="mt-4 mb-2 hidden rounded-xl border border-red-500/45 bg-red-950/70 px-4 py-2 text-xs font-bold text-red-100"></p>
+
+      <div id="team" class="mt-4 mb-2 flex items-center justify-between border-t border-red-950/80 pt-4">
+        <h3 class="text-base font-extrabold text-red-200">أعضاء المكتب التنفيذي</h3>
+        <span class="text-xs text-red-200/65">7 أعضاء — تمرير 3D</span>
+      </div>
+
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="نمط التمرير ثلاثي الأبعاد">
+          <button type="button" data-scroll-mode="helical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-400 bg-red-600/25 px-2.5 py-1 text-[11px] font-bold text-white">
+            لولبي 3D
+          </button>
+          <button type="button" data-scroll-mode="cylindrical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            أسطواني 3D
+          </button>
+          <button type="button" data-scroll-mode="circular" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            دائري 3D
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevMember3dBtn" type="button" aria-label="العضو السابق" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            → السابق
+          </button>
+          <button id="nextMember3dBtn" type="button" aria-label="العضو التالي" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            التالي ←
+          </button>
+        </div>
+      </div>
+
+      <div id="membersScrollTrack" class="glass-glow-horizontal-list">
+        <!-- 01 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">01</span>
+              <span class="text-xs font-extrabold text-red-400">رئيس النادي</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة جودي محمد وائل" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">جودي محمد وائل</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">رئيس النادي</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«القيادة الإعلامية مسؤولية وجسر يجمع الكلمة الصادقة بالعمل الجماعي.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="0" />
+              </label>
+              <button type="button" data-edit-member-photo="0" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="0">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="0" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="15" data-frame-prop="posY" data-member-index="0" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="0" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="0" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="0" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="0">
+                <input type="url" data-social-net="facebook" data-member-index="0" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="0" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="0" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="0" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">02</span>
+              <span class="text-xs font-extrabold text-red-400">نائبة رئيس النادي</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة بن ماهية آية صوفيا" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">بن ماهية آية صوفيا</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">نائبة رئيس النادي</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«بالتنظيم والروح الإبداعية نحول كل فكرة طلابية إلى مبادرة مؤثرة.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="1" />
+              </label>
+              <button type="button" data-edit-member-photo="1" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="1">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="1" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posY" data-member-index="1" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="1" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="1" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="1" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="1">
+                <input type="url" data-social-net="facebook" data-member-index="1" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="1" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="1" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="1" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">03</span>
+              <span class="text-xs font-extrabold text-red-400">أمين مكتب</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة عيسى بريشي" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">عيسى بريشي</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">أمين مكتب</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«الدقة والتوثيق هما أساس استمرارية العمل المؤسسي داخل النادي.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="2" />
+              </label>
+              <button type="button" data-edit-member-photo="2" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="2">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="2" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posY" data-member-index="2" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="2" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="2" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="2" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="2">
+                <input type="url" data-social-net="facebook" data-member-index="2" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="2" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="2" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="2" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">04</span>
+              <span class="text-xs font-extrabold text-red-400">عضو مكتب مساعد</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة زعابطة أيوب" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">زعابطة أيوب</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">عضو مكتب مساعد</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«الصورة والصوت يختصران المسافات حين يحملان رسالة صادقة.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="3" />
+              </label>
+              <button type="button" data-edit-member-photo="3" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="3">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="3" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posY" data-member-index="3" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="3" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="3" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="3" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="3">
+                <input type="url" data-social-net="facebook" data-member-index="3" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="3" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="3" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="3" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">05</span>
+              <span class="text-xs font-extrabold text-red-400">عضو مكتب مساعد</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة بونيف نسيبة" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">بونيف نسيبة</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">عضو مكتب مساعد</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«الإعلام الجامعي منبر للتعلم والمشاركة وبناء الوعي.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="4" />
+              </label>
+              <button type="button" data-edit-member-photo="4" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="4">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="4" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posY" data-member-index="4" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="4" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="4" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="4" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="4">
+                <input type="url" data-social-net="facebook" data-member-index="4" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="4" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="4" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="4" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">06</span>
+              <span class="text-xs font-extrabold text-red-400">عضو مكتب مساعد</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة باي مروة" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">باي مروة</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">عضو مكتب مساعد</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«التفاصيل الصغيرة في المحتوى هي ما تصنع الفارق الكبير.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="5" />
+              </label>
+              <button type="button" data-edit-member-photo="5" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="5">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="5" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posY" data-member-index="5" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="5" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="5" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="5" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="5">
+                <input type="url" data-social-net="facebook" data-member-index="5" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="5" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="5" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="5" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="member-scroll-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">07</span>
+              <span class="text-xs font-extrabold text-red-400">عضو مكتب مساعد</span>
+            </div>
+            <div class="mt-6 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة بن السايح إبراهيم مهدي" class="member-avatar-img h-32 w-32 rounded-2xl border-2 border-red-500/45 bg-slate-900/70 object-cover object-top shadow-md" />
+              <div>
+                <h3 class="text-lg font-black text-white">بن السايح إبراهيم مهدي</h3>
+                <p class="mt-0.5 text-xs font-semibold text-slate-300/80">عضو مكتب مساعد</p>
+                <p class="mt-2 rounded-lg border border-red-500/20 bg-red-950/30 px-3 py-1.5 text-xs font-semibold text-red-200">«نعمل معاً لنرتقي بالإعلام الجامعي نحو حضور أرقى وأكثر تأثيراً.»</p>
+              </div>
+              <label class="admin-only hidden mt-1 cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/70 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة (مشرف)
+                <input type="file" accept="image/*" class="admin-photo-input hidden" data-member-index="6" />
+              </label>
+              <button type="button" data-edit-member-photo="6" class="admin-only admin-photo-trigger hidden btn-smooth rounded-lg border border-red-500/40 bg-red-950/60 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+                تعديل صورة الشخصية
+              </button>
+              <div class="admin-only hidden w-full rounded-xl border border-red-500/25 bg-black/75 p-2.5 text-right space-y-2" data-member-frame-controls="6">
+                <p class="text-[10px] font-extrabold text-red-300">إعداد الكادر (الموضع، التكبير، شكل الإطار)</p>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-red-100">
+                  <label class="flex flex-col gap-0.5">
+                    <span>أفقي (X%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posX" data-member-index="6" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>عمودي (Y%)</span>
+                    <input type="range" min="0" max="100" value="50" data-frame-prop="posY" data-member-index="6" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>تكبير الكادر</span>
+                    <input type="range" min="100" max="180" value="100" data-frame-prop="zoom" data-member-index="6" class="member-frame-control accent-red-500" />
+                  </label>
+                  <label class="flex flex-col gap-0.5">
+                    <span>شكل الكادر</span>
+                    <select data-frame-prop="shape" data-member-index="6" class="member-frame-control rounded border border-red-900 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-white">
+                      <option value="rounded-2xl">مربع بحواف</option>
+                      <option value="rounded-full">دائري</option>
+                      <option value="rounded-none">حاد</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <p class="member-email-display text-center text-xs text-slate-300">البريد الإلكتروني: <span class="font-bold text-red-200">غير محدد</span></p>
+            <div class="member-socials-display mt-2 flex flex-wrap items-center justify-center gap-1.5"></div>
+            <div class="admin-only hidden mt-2 space-y-1.5">
+              <input type="email" data-member-index="6" placeholder="اكتب البريد الإلكتروني..." class="admin-email-input w-full rounded-xl border border-red-500/35 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              <div class="grid grid-cols-2 gap-1.5" data-member-socials-editor="6">
+                <input type="url" data-social-net="facebook" data-member-index="6" placeholder="رابط فيسبوك (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="instagram" data-member-index="6" placeholder="رابط إنستغرام (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="linkedin" data-member-index="6" placeholder="رابط لينكدإن (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+                <input type="url" data-social-net="x" data-member-index="6" placeholder="رابط إكس / X (اختياري)" class="member-social-input w-full rounded-lg border border-red-500/25 bg-black/80 px-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:border-red-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم الورشات التكوينية بتمرير 3D (4 ورشات) -->
+    <section id="workshops" class="section-panel py-2">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-red-400">الورشات التكوينية</h2>
+          <p class="text-xs text-slate-400 mt-0.5">4 ورشات — عرض 3D تفاعلي</p>
+        </div>
+        <span class="text-xs text-slate-400">تطبيق وممارسة</span>
+      </div>
+
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="نمط تمرير الورشات ثلاثي الأبعاد">
+          <button type="button" data-scroll-mode="helical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-400 bg-red-600/25 px-2.5 py-1 text-[11px] font-bold text-white">
+            لولبي 3D
+          </button>
+          <button type="button" data-scroll-mode="cylindrical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            أسطواني 3D
+          </button>
+          <button type="button" data-scroll-mode="circular" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            دائري 3D
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevWorkshop3dBtn" type="button" aria-label="الورشة السابقة" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            → السابق
+          </button>
+          <button id="nextWorkshop3dBtn" type="button" aria-label="الورشة التالية" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            التالي ←
+          </button>
+        </div>
+      </div>
+
+      <div id="workshopsScrollTrack" class="glass-glow-horizontal-list">
+        <!-- 01 -->
+        <article class="workshop-3d-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">01</span>
+              <span class="text-xs font-extrabold text-red-400">صحافة وميدان</span>
+            </div>
+            <div class="mt-4 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة ورشة تحرير الصحفي والتغطية الميدانية" class="workshop-photo-img hidden h-44 w-full rounded-2xl border border-red-500/40 bg-slate-900/80 object-cover shadow-md" />
+              <label class="admin-only hidden cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/80 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة للورشة (مشرف)
+                <input type="file" accept="image/*" class="admin-workshop-photo-input hidden" data-workshop-index="0" />
+              </label>
+              <h3 class="text-lg font-black text-white leading-snug">ورشة تحرير الصحفي والتغطية الميدانية</h3>
+              <p class="text-xs leading-7 text-slate-300">
+                صياغة الأخبار والتقارير الصحفية، إجراء المقابلات، والتحقق من المصادر مع تطبيقات تغطية حية للفعاليات الجامعية.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-3 text-center text-[11px] font-bold text-red-200/90">
+            نادي جسور الإعلام والاتصال
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="workshop-3d-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">02</span>
+              <span class="text-xs font-extrabold text-red-400">سمعي بصري</span>
+            </div>
+            <div class="mt-4 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة ورشة التصوير الفوتوغرافي وإنتاج الفيديو" class="workshop-photo-img hidden h-44 w-full rounded-2xl border border-red-500/40 bg-slate-900/80 object-cover shadow-md" />
+              <label class="admin-only hidden cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/80 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة للورشة (مشرف)
+                <input type="file" accept="image/*" class="admin-workshop-photo-input hidden" data-workshop-index="1" />
+              </label>
+              <h3 class="text-lg font-black text-white leading-snug">ورشة التصوير الفوتوغرافي وإنتاج الفيديو</h3>
+              <p class="text-xs leading-7 text-slate-300">
+                قواعد التكوين البصري، إعدادات الكاميرا والإضاءة والصوت، وتصوير ومونتاج المقاطع والربورتاجات المرئية.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-3 text-center text-[11px] font-bold text-red-200/90">
+            نادي جسور الإعلام والاتصال
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="workshop-3d-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">03</span>
+              <span class="text-xs font-extrabold text-red-400">هوية ومحتوى رقمي</span>
+            </div>
+            <div class="mt-4 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة ورشة التصميم الجرافيكي وصناعة المحتوى الرقمي" class="workshop-photo-img hidden h-44 w-full rounded-2xl border border-red-500/40 bg-slate-900/80 object-cover shadow-md" />
+              <label class="admin-only hidden cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/80 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة للورشة (مشرف)
+                <input type="file" accept="image/*" class="admin-workshop-photo-input hidden" data-workshop-index="2" />
+              </label>
+              <h3 class="text-lg font-black text-white leading-snug">ورشة التصميم الجرافيكي وصناعة المحتوى الرقمي</h3>
+              <p class="text-xs leading-7 text-slate-300">
+                تصميم الملصقات والمنشورات التفاعلية، بناء الهويات البصرية، وإدارة المحتوى المخصص لمنصات التواصل الاجتماعي.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-3 text-center text-[11px] font-bold text-red-200/90">
+            نادي جسور الإعلام والاتصال
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="workshop-3d-card vertical-glass-card rounded-2xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">04</span>
+              <span class="text-xs font-extrabold text-red-400">حضور وأداء</span>
+            </div>
+            <div class="mt-4 flex flex-col items-center text-center gap-3">
+              <img src="" alt="صورة ورشة التقديم الإعلامي وفن الإلقاء أمام الكاميرا" class="workshop-photo-img hidden h-44 w-full rounded-2xl border border-red-500/40 bg-slate-900/80 object-cover shadow-md" />
+              <label class="admin-only hidden cursor-pointer rounded-lg border border-red-500/35 bg-slate-950/80 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+                اختيار صورة للورشة (مشرف)
+                <input type="file" accept="image/*" class="admin-workshop-photo-input hidden" data-workshop-index="3" />
+              </label>
+              <h3 class="text-lg font-black text-white leading-snug">ورشة التقديم الإعلامي وفن الإلقاء أمام الكاميرا</h3>
+              <p class="text-xs leading-7 text-slate-300">
+                مخارج الحروف والتحكم بالصوت ولغة الجسد، وتقديم البرامج والفقرات الإعلامية بثقة ووضوح أمام العدسة.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-3 text-center text-[11px] font-bold text-red-200/90">
+            نادي جسور الإعلام والاتصال
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم المعرض السمعي البصري -->
+    <section id="mediaGallery" class="section-panel glass-glow-panel rounded-2xl p-6 sm:p-8 space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-950/80 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-red-400">المعرض السمعي البصري</h2>
+          <p class="mt-1 text-xs text-red-100/75">استعراض صور النشاطات اليومية والمنضمين، وفيديوهات وتغطيات أعضاء النادي عبر رابط مباشر أو رفع ملف.</p>
+        </div>
+        <span class="rounded-lg border border-red-500/35 bg-red-950/60 px-3 py-1 text-xs font-bold text-red-200">إنتاج وتوثيق</span>
+      </div>
+
+      <!-- القسم الأول: صور النشاطات اليومية والمنضمين -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-red-200">1. صور النشاطات اليومية والمنضمين</h3>
+          <span id="galleryPhotosCount" class="text-xs font-bold text-red-300/80">0 صور</span>
+        </div>
+
+        <form id="addGalleryPhotoForm" class="admin-only hidden grid gap-3 rounded-2xl border border-red-500/25 bg-black/75 p-4 sm:grid-cols-2" novalidate>
+          <div>
+            <label for="photoTitleInput" class="mb-1 block text-xs font-bold text-red-100">عنوان أو وصف الصورة *</label>
+            <input
+              id="photoTitleInput"
+              type="text"
+              required
+              placeholder="مثال: تغطية الملتقى الجامعي أو استقبال المنضمين الجدد"
+              class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="photoUrlInput" class="mb-1 block text-xs font-bold text-red-100">رابط صورة مباشر أو منشور/ريلز</label>
+            <input
+              id="photoUrlInput"
+              type="url"
+              placeholder="https://... (اختياري إذا اخترت رفع ملف)"
+              class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+            />
+          </div>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="btn-smooth cursor-pointer rounded-xl border border-red-500/40 bg-neutral-950 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-950/60">
+              رفع ملف صورة مباشر
+              <input id="photoFileInput" type="file" accept="image/*" class="admin-only sr-only" />
+            </label>
+            <span id="photoSelectedFileName" class="text-[11px] text-red-200/65">لم يتم اختيار ملف بعد</span>
+            <button type="submit" class="btn-smooth rounded-xl bg-red-600 px-5 py-2 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+              إضافة الصورة إلى المعرض
+            </button>
+          </div>
+          <div id="photoUploadPreviewBox" class="sm:col-span-2 hidden rounded-xl border border-red-500/30 bg-neutral-950/90 p-3 flex items-center gap-3">
+            <img id="photoUploadPreviewImg" src="" alt="معاينة الصورة قبل الإضافة" class="h-24 w-24 rounded-lg border border-red-500/30 object-cover shrink-0" />
+            <div class="text-xs text-red-100/85 space-y-1">
+              <p class="font-bold text-red-300">معاينة الصورة المرفوعة (جاهزة للإضافة)</p>
+              <p class="text-[11px] text-red-200/70">ستظهر هذه الصورة مستقلة داخل بطاقتها في شريط التمرير.</p>
+            </div>
+          </div>
+          <p id="photoGalleryMessage" class="sm:col-span-2 text-xs font-bold text-red-300"></p>
+        </form>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="نمط تمرير صور المعرض ثلاثي الأبعاد">
+          <button type="button" data-scroll-mode="helical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-400 bg-red-600/25 px-2.5 py-1 text-[11px] font-bold text-white">
+            لولبي 3D
+          </button>
+          <button type="button" data-scroll-mode="cylindrical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            أسطواني 3D
+          </button>
+          <button type="button" data-scroll-mode="circular" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            دائري 3D
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevPhoto3dBtn" type="button" aria-label="الصورة السابقة" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            → السابق
+          </button>
+          <button id="nextPhoto3dBtn" type="button" aria-label="الصورة التالية" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            التالي ←
+          </button>
+        </div>
+      </div>
+
+      <div id="galleryPhotosScrollTrack" class="glass-glow-horizontal-list"></div>
+
+      <!-- القسم الثاني: فيديوهات وتغطيات أعضاء النادي -->
+      <div class="space-y-4 border-t border-red-950/80 pt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-red-200">2. فيديوهات وتغطيات أعضاء النادي</h3>
+          <span id="galleryVideosCount" class="text-xs font-bold text-red-300/80">0 فيديوهات</span>
+        </div>
+
+        <form id="addGalleryVideoForm" class="admin-only hidden grid gap-3 rounded-2xl border border-red-500/25 bg-black/75 p-4 sm:grid-cols-2" novalidate>
+          <div>
+            <label for="videoTitleInput" class="mb-1 block text-xs font-bold text-red-100">عنوان أو وصف الفيديو *</label>
+            <input
+              id="videoTitleInput"
+              type="text"
+              required
+              placeholder="مثال: ربورتاج أو ريلز تغطية نشاط النادي"
+              class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="videoUrlInput" class="mb-1 block text-xs font-bold text-red-100">رابط فيديو مباشر (يوتيوب / إنستغرام / فيسبوك)</label>
+            <input
+              id="videoUrlInput"
+              type="url"
+              placeholder="https://... (اختياري إذا اخترت رفع ملف فيديو)"
+              class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+            />
+          </div>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="btn-smooth cursor-pointer rounded-xl border border-red-500/40 bg-neutral-950 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-950/60">
+              رفع ملف فيديو مباشر
+              <input id="videoFileInput" type="file" accept="video/*" class="hidden" />
+            </label>
+            <span id="videoSelectedFileName" class="text-[11px] text-red-200/65">لم يتم اختيار ملف فيديو بعد</span>
+            <button type="submit" class="btn-smooth rounded-xl bg-red-600 px-5 py-2 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+              إضافة الفيديو إلى المعرض
+            </button>
+          </div>
+          <p id="videoGalleryMessage" class="sm:col-span-2 text-xs font-bold text-red-300"></p>
+        </form>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="نمط تمرير فيديوهات المعرض ثلاثي الأبعاد">
+          <button type="button" data-scroll-mode="helical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-400 bg-red-600/25 px-2.5 py-1 text-[11px] font-bold text-white">
+            لولبي 3D
+          </button>
+          <button type="button" data-scroll-mode="cylindrical" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            أسطواني 3D
+          </button>
+          <button type="button" data-scroll-mode="circular" class="scroll-mode-btn btn-smooth rounded-lg border border-red-500/35 bg-black px-2.5 py-1 text-[11px] font-bold text-red-200 hover:bg-red-950/60">
+            دائري 3D
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevVideo3dBtn" type="button" aria-label="الفيديو السابق" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            → السابق
+          </button>
+          <button id="nextVideo3dBtn" type="button" aria-label="الفيديو التالي" class="btn-smooth rounded-lg border border-red-500/40 bg-black px-3 py-1 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            التالي ←
+          </button>
+        </div>
+      </div>
+
+      <div id="galleryVideosScrollTrack" class="glass-glow-horizontal-list"></div>
+    </section>
+
+    <!-- قسم الانضمام ونموذج التسجيل الفعلي -->
+    <section id="join" class="section-panel glass-glow-panel rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-red-400">الانضمام إلى النادي</h2>
+          <p class="mt-1 text-sm text-red-100/80">املأ الاستمارة التالية لتسجيل طلب انضمامك إلى نادي جسور الإعلام والاتصال.</p>
+        </div>
+        <span id="applicationsCountBadge" class="admin-only hidden rounded-lg border border-red-500/35 bg-red-950/60 px-3 py-1 text-xs font-bold text-red-200">
+          الطلبات المسجلة: 0
+        </span>
+      </div>
+
+      <form id="joinClubForm" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
+        <div>
+          <label for="applicantName" class="mb-1.5 block text-xs font-bold text-red-100">الاسم الكامل *</label>
+          <input
+            id="applicantName"
+            name="name"
+            type="text"
+            required
+            placeholder="مثال: جودي محمد وائل"
+            class="w-full rounded-xl border border-red-950 bg-black px-4 py-2.5 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+          />
+          <div class="mt-3">
+            <label for="applicantRegistrationNumber" class="mb-1.5 block text-xs font-bold text-red-100">رقم التسجيل *</label>
+            <input
+              id="applicantRegistrationNumber"
+              name="registrationNumber"
+              type="text"
+              required
+              placeholder="مثال: 222231456708"
+              class="w-full rounded-xl border border-red-950 bg-black px-4 py-2.5 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="applicantEmail" class="mb-1.5 block text-xs font-bold text-red-100">البريد الإلكتروني *</label>
+          <input
+            id="applicantEmail"
+            name="email"
+            type="email"
+            required
+            placeholder="name@univ-lagh.dz"
+            class="w-full rounded-xl border border-red-950 bg-black px-4 py-2.5 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="applicantSpecialty" class="mb-1.5 block text-xs font-bold text-red-100">التخصص والطور الدراسي *</label>
+          <input
+            id="applicantSpecialty"
+            name="specialty"
+            type="text"
+            required
+            placeholder="مثال: علوم الإعلام والاتصال — سنة ثانية ليسانس"
+            class="w-full rounded-xl border border-red-950 bg-black px-4 py-2.5 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="applicantTrack" class="mb-1.5 block text-xs font-bold text-red-100">المجال الإعلامي المفضل *</label>
+          <select
+            id="applicantTrack"
+            name="track"
+            required
+            class="w-full rounded-xl border border-red-950 bg-black px-4 py-2.5 text-xs text-white focus:border-red-500 focus:outline-none"
+          >
+            <option value="">اختر المجال...</option>
+            <option value="التحرير الصحفي">التحرير الصحفي</option>
+            <option value="التصوير والمونتاج">التصوير والمونتاج</option>
+            <option value="التصميم والتواصل">التصميم والتواصل</option>
+            <option value="الإلقاء والبودكاست">الإلقاء والبودكاست</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="applicantMessage" class="mb-1.5 block text-xs font-bold text-red-100">نبذة مختصرة أو رسالة إضافية</label>
+          <textarea
+            id="applicantMessage"
+            name="message"
+            rows="3"
+            placeholder="اذكر خبراتك السابقة أو سبب رغبتك في الانضمام إلى النادي..."
+            class="w-full rounded-xl border border-red-950 bg-black px-4 py-2.5 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="submit" class="btn-smooth rounded-xl bg-red-600 px-6 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+            إرسال طلب الانضمام
+          </button>
+          <p id="joinFormFeedback" class="text-xs font-bold text-red-300"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- قسم الإعلانات والدعوات الرسمية وقائمتها -->
+    <section id="announcements" class="section-panel glass-glow-panel rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-950/80 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-red-400">الإعلانات والدعوات الرسمية</h2>
+          <p class="mt-1 text-xs text-red-100/75">مستجدات النادي، مواعيد الورشات، والدعوات الرسمية الموجهة للطلبة والضيوف.</p>
+        </div>
+        <span id="announcementsSectionCount" class="rounded-lg border border-red-500/35 bg-red-950/60 px-3 py-1 text-xs font-bold text-red-200">0 إعلانات</span>
+      </div>
+
+      <form id="addAnnouncementForm" class="admin-only hidden grid gap-3 rounded-2xl border border-red-500/25 bg-black/75 p-4 sm:grid-cols-2" novalidate>
+        <div>
+          <label for="announcementTypeInput" class="mb-1 block text-xs font-bold text-red-100">التصنيف *</label>
+          <select id="announcementTypeInput" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none">
+            <option value="إعلان رسمي">إعلان رسمي</option>
+            <option value="دعوة رسمية">دعوة رسمية</option>
+            <option value="ورشة تكوينية">ورشة تكوينية</option>
+          </select>
+        </div>
+        <div>
+          <label for="announcementDateInput" class="mb-1 block text-xs font-bold text-red-100">التاريخ أو المكان</label>
+          <input id="announcementDateInput" type="text" placeholder="مثال: قاعة المحاضرات — 15 ديسمبر" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="announcementTitleInput" class="mb-1 block text-xs font-bold text-red-100">عنوان الإعلان أو الدعوة *</label>
+          <input id="announcementTitleInput" type="text" required placeholder="مثال: دعوة لحضور الملتقى الإعلامي الطلابي السنوي" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="announcementMainBodyInput" class="mb-1 block text-xs font-bold text-red-100">تفاصيل الإعلان أو نص الدعوة *</label>
+          <textarea id="announcementMainBodyInput" rows="2" required placeholder="اكتب التفاصيل الرسمية أو رابط الدعوة..." class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"></textarea>
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="uploadAnnouncementPhotoBtn" type="button" class="btn-smooth rounded-xl border border-red-500/40 bg-neutral-950 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-950/60">
+              رفع صورة للإعلان / الدعوة
+            </button>
+            <input id="announcementPhotoInput" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
+            <span id="announcementPhotoFileName" class="text-[11px] text-red-200/65">لم يتم اختيار صورة</span>
+          </div>
+          <button type="submit" class="btn-smooth rounded-xl bg-red-600 px-5 py-2 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+            نشر الإعلان / الدعوة
+          </button>
+        </div>
+        <p id="announcementFormMessage" class="sm:col-span-2 text-xs font-bold text-red-300"></p>
+      </form>
+
+      <div id="announcementsList" class="grid gap-4 sm:grid-cols-2"></div>
+    </section>
+
+    <!-- القنوات الرسمية -->
+    <section id="channels" class="glass-glow-panel rounded-2xl p-6 sm:p-8">
+      <h2 class="text-lg font-extrabold text-red-200">القنوات الرسمية للنادي</h2>
+      <p class="mt-1 text-xs text-red-200/70">تابع جديد الأنشطة والإعلانات عبر منصاتنا الرسمية.</p>
+      <div id="clubSocialLinksDisplay" class="mt-4 flex flex-wrap gap-3 text-xs font-bold">
+        <a id="clubFacebookLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden interactive-card glass-glow-btn rounded-xl px-4 py-2.5 text-red-100">فيسبوك النادي</a>
+        <a id="clubInstagramLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden interactive-card glass-glow-btn rounded-xl px-4 py-2.5 text-red-100">إنستغرام النادي</a>
+        <a id="clubYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden interactive-card glass-glow-btn rounded-xl px-4 py-2.5 text-red-100">يوتيوب النادي</a>
+        <a id="clubLinkedinLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden interactive-card glass-glow-btn rounded-xl px-4 py-2.5 text-red-100">لينكدإن النادي</a>
+        <a id="officialEmailLink" href="mailto:bridges.media@univ-lagh.dz" class="interactive-card glass-glow-btn rounded-xl px-4 py-2.5 text-red-100">إيميل الصفحة: <span id="officialEmailText">bridges.media@univ-lagh.dz</span></a>
+      </div>
+      <div class="admin-only hidden mt-4 border-t border-red-950/80 pt-4 space-y-3">
+        <div>
+          <label for="adminOfficialEmailInput" class="mb-1.5 block text-xs font-bold text-red-300">تعديل إيميل الصفحة الرسمي (وضع المشرف فقط)</label>
+          <input
+            id="adminOfficialEmailInput"
+            type="email"
+            placeholder="bridges.media@univ-lagh.dz"
+            class="w-full max-w-md rounded-xl border border-red-500/35 bg-neutral-950 px-3.5 py-2 text-xs text-red-50 placeholder-red-200/40 focus:border-red-400 focus:outline-none"
+          />
+        </div>
+        <div class="grid gap-2 sm:grid-cols-2 max-w-2xl">
+          <input id="adminClubFacebookInput" type="url" placeholder="رابط فيسبوك النادي (اختياري)" class="club-social-input rounded-xl border border-red-500/30 bg-neutral-950 px-3.5 py-2 text-xs text-red-50 placeholder-red-200/40 focus:border-red-400 focus:outline-none" />
+          <input id="adminClubInstagramInput" type="url" placeholder="رابط إنستغرام النادي (اختياري)" class="club-social-input rounded-xl border border-red-500/30 bg-neutral-950 px-3.5 py-2 text-xs text-red-50 placeholder-red-200/40 focus:border-red-400 focus:outline-none" />
+          <input id="adminClubYoutubeInput" type="url" placeholder="رابط يوتيوب النادي (اختياري)" class="club-social-input rounded-xl border border-red-500/30 bg-neutral-950 px-3.5 py-2 text-xs text-red-50 placeholder-red-200/40 focus:border-red-400 focus:outline-none" />
+          <input id="adminClubLinkedinInput" type="url" placeholder="رابط لينكدإن النادي (اختياري)" class="club-social-input rounded-xl border border-red-500/30 bg-neutral-950 px-3.5 py-2 text-xs text-red-50 placeholder-red-200/40 focus:border-red-400 focus:outline-none" />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-red-500/25 bg-black/70 backdrop-blur-md py-6 text-center text-xs text-red-200/60">
+    نادي جسور الإعلام والاتصال — جامعة عمار ثليجي الأغواط
+  </footer>
+
+  <!-- لوغو ثابت أسفل الشاشة للنادي والجامعة وصوت الخلفية -->
+  <aside aria-label="شعارات ثابتة" class="fixed-logos-dock">
+    <img
+      id="clubLogoDock"
+      src=""
+      alt="شعار Bridges Media Club"
+      class="h-9 w-9 rounded-full object-cover border border-red-500/40"
+    />
+    <img
+      id="uniLogoDock"
+      src=""
+      alt="شعار جامعة عمار ثليجي الأغواط"
+      class="h-9 w-9 rounded-full object-cover border border-red-500/40 bg-red-950"
+    />
+    <button
+      id="bgMusicMuteBtn"
+      type="button"
+      aria-label="كتم أو تشغيل صوت الخلفية"
+      title="كتم / تشغيل صوت الخلفية"
+      class="btn-smooth flex h-9 w-9 items-center justify-center rounded-xl border border-red-500/45 bg-red-950/75 text-red-100 hover:bg-red-600/35 hover:text-white"
+    >
+      <svg id="bgMusicUnmutedIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="bgMusicMutedIcon" xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </aside>
+
+  <audio id="siteBgMusicAudio" loop preload="auto"></audio>
+
+  <!-- نافذة إدخال كلمة سر وضع المشرف -->
+  <div id="adminPasscodeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 px-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="glass-glow-panel w-full max-w-sm rounded-2xl p-6 text-right space-y-4">
+      <div class="flex items-center justify-between border-b border-red-950 pb-3">
+        <h2 id="adminModalTitle" class="text-base font-extrabold text-red-400">تفعيل وضع المشرف</h2>
+        <button id="closeAdminPasscodeModalBtn" type="button" aria-label="إغلاق النافذة" class="rounded-lg border border-red-500/30 bg-black/70 px-2.5 py-1 text-xs font-bold text-red-200 hover:bg-red-950">✕</button>
+      </div>
+      <p class="text-xs leading-6 text-red-100/80">أدخل كلمة السر الخاصة بالمشرف للوصول إلى أدوات الإدارة ورفع ملفات JSON.</p>
+      <form id="adminPasscodeForm" class="space-y-3" novalidate>
+        <div>
+          <label for="adminPasscodeInput" class="mb-1.5 block text-xs font-bold text-red-200">كلمة السر *</label>
+          <input
+            id="adminPasscodeInput"
+            type="password"
+            autocomplete="current-password"
+            placeholder="أدخل كلمة السر..."
+            class="w-full rounded-xl border border-red-500/40 bg-black px-3.5 py-2.5 text-xs text-white placeholder-red-200/35 focus:border-red-400 focus:outline-none"
+          />
+        </div>
+        <p id="adminPasscodeError" class="hidden text-xs font-bold text-red-400"></p>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancelAdminPasscodeBtn" type="button" class="btn-smooth rounded-xl border border-red-900 bg-neutral-950 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-950/60">
+            إلغاء
+          </button>
+          <button type="submit" class="btn-smooth rounded-xl bg-red-600 px-5 py-2 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+            تأكيد الدخول
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات الموقع الشاملة للمشرف -->
+  <div id="siteSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 px-4 py-6 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="siteSettingsModalTitle">
+    <div class="glass-glow-panel my-auto w-full max-w-2xl rounded-2xl p-6 text-right space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-red-950 pb-3">
+        <div>
+          <h2 id="siteSettingsModalTitle" class="text-lg font-extrabold text-red-400">إعدادات الموقع الشاملة</h2>
+          <p class="text-[11px] text-red-200/70">تحكم كامل في نصوص الواجهة، الشعارات، الفيديو الثابت في الخلفية، والأوفرلاي</p>
+        </div>
+        <button id="closeSiteSettingsBtn" type="button" aria-label="إغلاق إعدادات الموقع" class="rounded-lg border border-red-500/30 bg-black/70 px-2.5 py-1 text-xs font-bold text-red-200 hover:bg-red-950">✕</button>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <!-- إعداد الفيديو الثابت في الخلفية والأوفرلاي -->
+        <div class="sm:col-span-2 rounded-xl border border-red-500/30 bg-black/75 p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="settingFixedBgVideoUrl" class="text-xs font-extrabold text-red-300">فيديو الخلفية الثابت (Fixed Loop Video) وأوفرلاي التدرج</label>
+            <span class="text-[11px] text-red-200/70">ثابت مع السكرول • تكرار مستمر</span>
+          </div>
+          <input
+            id="settingFixedBgVideoUrl"
+            type="url"
+            placeholder="https://... رابط فيديو مباشر (أو ارفع ملف فيديو من جهازك)"
+            class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+          />
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="uploadSettingBgVideoBtn" type="button" class="btn-smooth rounded-lg border border-red-500/45 bg-red-950/70 px-3 py-1.5 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+              رفع ملف فيديو للخلفية
+            </button>
+            <input id="settingBgVideoFile" type="file" accept="video/*" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
+            <span id="settingBgVideoFileName" class="text-[11px] text-red-200/65">لم يتم اختيار ملف فيديو</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <div>
+              <label for="settingBgGradientPreset" class="mb-1 block text-[11px] font-bold text-red-100">نمط التدرج اللوني</label>
+              <select id="settingBgGradientPreset" class="w-full rounded-lg border border-red-950 bg-neutral-950 px-2.5 py-1.5 text-[11px] text-white focus:border-red-500 focus:outline-none">
+                <option value="crimson-noir">أسود وأحمر داكن</option>
+                <option value="ember-glow">قرمزي متوهج</option>
+                <option value="midnight-rose">أسود ووردي غامق</option>
+                <option value="deep-shadow">ظلال سوداء عميقة</option>
+              </select>
+            </div>
+            <div>
+              <label for="settingBgOverlayOpacity" class="mb-1 block text-[11px] font-bold text-red-100">شدة التدرج (%)</label>
+              <input id="settingBgOverlayOpacity" type="range" min="15" max="95" value="82" class="w-full accent-red-500" />
+            </div>
+            <div>
+              <label for="settingBgScrimOpacity" class="mb-1 block text-[11px] font-bold text-red-100">تعتيم الأوفرلاي (%)</label>
+              <input id="settingBgScrimOpacity" type="range" min="0" max="80" value="32" class="w-full accent-red-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="settingHeroTitle" class="mb-1 block text-xs font-bold text-red-100">العنوان الرئيسي للموقع</label>
+          <input id="settingHeroTitle" type="text" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="settingHeroSubtitle" class="mb-1 block text-xs font-bold text-red-100">الوصف التعريفي في الواجهة</label>
+          <textarea id="settingHeroSubtitle" rows="2" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="settingAboutText" class="mb-1 block text-xs font-bold text-red-100">نص قسم التعريف (عن نادي جسور)</label>
+          <textarea id="settingAboutText" rows="3" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="settingPresidentWord" class="mb-1 block text-xs font-bold text-red-100">كلمة رئيس النادي</label>
+          <textarea id="settingPresidentWord" rows="3" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="settingOfficialEmail" class="mb-1 block text-xs font-bold text-red-100">البريد الإلكتروني الرسمي</label>
+          <input id="settingOfficialEmail" type="email" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="settingClubLogoUrl" class="mb-1 block text-xs font-bold text-red-100">رابط شعار Bridges Media Club</label>
+          <input id="settingClubLogoUrl" type="text" placeholder="https://... أو مسار" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+          <div class="mt-2 flex items-center gap-2">
+            <button id="uploadSettingClubLogoBtn" type="button" class="btn-smooth rounded-lg border border-red-500/45 bg-red-950/70 px-3 py-1.5 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+              رفع صورة (JPG / PNG)
+            </button>
+            <input id="settingClubLogoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
+            <span id="settingClubLogoFileName" class="text-[11px] text-red-200/65">لم يتم اختيار ملف</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="settingUniLogoUrl" class="mb-1 block text-xs font-bold text-red-100">رابط شعار جامعة عمار ثليجي بالأغواط</label>
+          <input id="settingUniLogoUrl" type="text" placeholder="https://... أو مسار" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white focus:border-red-500 focus:outline-none" />
+          <div class="mt-2 flex items-center gap-2">
+            <button id="uploadSettingUniLogoBtn" type="button" class="btn-smooth rounded-lg border border-red-500/45 bg-red-950/70 px-3 py-1.5 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+              رفع صورة (JPG / PNG)
+            </button>
+            <input id="settingUniLogoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
+            <span id="settingUniLogoFileName" class="text-[11px] text-red-200/65">لم يتم اختيار ملف</span>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 rounded-xl border border-red-500/25 bg-black/70 p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="settingCustomCss" class="text-xs font-bold text-red-300">تنسيقات CSS مخصصة إضافية</label>
+            <span class="text-[11px] text-red-200/65">تُطبّق فوراً على الصفحة</span>
+          </div>
+          <textarea id="settingCustomCss" rows="3" placeholder="مثال: #top h1 { color: #fca5a5; }" class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 font-mono text-xs text-red-100 focus:border-red-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 rounded-xl border border-red-500/25 bg-black/70 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="settingBgMusicUrl" class="text-xs font-bold text-red-300">موسيقى الخلفية للموقع (صلاحية المشرف)</label>
+            <span class="text-[11px] text-red-200/65">يظهر للزائر زر كتم/إلغاء كتم الصوت فقط</span>
+          </div>
+          <input
+            id="settingBgMusicUrl"
+            type="url"
+            placeholder="https://example.com/music.mp3 (رابط صوتي مباشر أو ارفع ملفاً)"
+            class="w-full rounded-xl border border-red-950 bg-neutral-950 px-3.5 py-2 text-xs text-white placeholder-red-200/35 focus:border-red-500 focus:outline-none"
+          />
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="uploadSettingBgMusicBtn" type="button" class="btn-smooth rounded-lg border border-red-500/45 bg-red-950/70 px-3 py-1.5 text-[11px] font-bold text-red-200 hover:bg-red-600/30 hover:text-white">
+              رفع ملف موسيقي (MP3 / WAV / OGG)
+            </button>
+            <input id="settingBgMusicFile" type="file" accept="audio/*" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
+            <button id="removeSettingBgMusicBtn" type="button" class="btn-smooth rounded-lg border border-red-900 bg-neutral-950 px-3 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-950/60">
+              إزالة الموسيقى
+            </button>
+            <span id="settingBgMusicFileName" class="text-[11px] text-red-200/65">لم يتم اختيار ملف موسيقي</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="siteSettingsStatus" class="text-xs font-bold text-red-300"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-red-950 pt-4">
+        <button id="cancelSiteSettingsBtn" type="button" class="btn-smooth rounded-xl border border-red-900 bg-neutral-950 px-4 py-2 text-xs font-bold text-red-200 hover:bg-red-950/60">
+          إغلاق
+        </button>
+        <button id="saveSiteSettingsBtn" type="button" class="btn-smooth rounded-xl bg-red-600 px-5 py-2 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">
+          حفظ وتطبيق الإعدادات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initBridgesUnifiedSystem() {
+      if (window.__bridgesUnifiedSystemInitialized) return;
+      window.__bridgesUnifiedSystemInitialized = true;
+
+      const ADMIN_KEY = 'bridges_admin_mode_v1';
+      const PASSCODES = ['جسور 2026', 'JUSUR2026', 'jusur2026', 'gsoure 2026', 'gsour 2026', 'gsur 2026'];
+      const CLUB_LOGO_KEY = 'bridges_club_logo_v1';
+      const UNI_LOGO_KEY = 'bridges_uni_logo_v1';
+      const MEMBER_PHOTOS_KEY = 'bridges_member_photos_v1';
+      const MEMBER_FRAMES_KEY = 'bridges_member_frames_v1';
+      const MEMBER_EMAILS_KEY = 'bridges_member_emails_v1';
+      const MEMBER_SOCIALS_KEY = 'bridges_member_socials_v1';
+      const CLUB_SOCIALS_KEY = 'bridges_club_socials_v1';
+      const ANNOUNCEMENTS_KEY = 'bridges_announcements_v1';
+      const WORKSHOPS_PHOTOS_KEY = 'bridges_workshop_photos_v1';
+      const GALLERY_PHOTOS_KEY = 'bridges_gallery_photos_v1';
+      const GALLERY_VIDEOS_KEY = 'bridges_gallery_videos_v1';
+      const APPLICATIONS_KEY = 'bridges_club_applications_v1';
+      const BG_MUSIC_SRC_KEY = 'bridges_bg_music_src_v1';
+      const BG_MUSIC_MUTED_KEY = 'bridges_bg_music_muted_v1';
+      const FIXED_BG_VIDEO_KEY = 'bridges_fixed_bg_video_v1';
+      const FIXED_BG_OVERLAY_CFG_KEY = 'bridges_fixed_bg_overlay_cfg_v1';
+
+      const DEFAULT_BG_VIDEO_URL = '1000076244.mp4';
+
+      const BG_GRADIENTS = {
+        'crimson-noir': 'linear-gradient(135deg, rgba(5, 5, 5, 0.90) 0%, rgba(127, 29, 29, 0.62) 52%, rgba(5, 5, 5, 0.88) 100%)',
+        'ember-glow': 'linear-gradient(145deg, rgba(18, 4, 6, 0.88) 0%, rgba(185, 28, 28, 0.52) 50%, rgba(5, 5, 5, 0.92) 100%)',
+        'midnight-rose': 'linear-gradient(125deg, rgba(9, 9, 11, 0.92) 0%, rgba(136, 19, 55, 0.60) 55%, rgba(5, 5, 5, 0.90) 100%)',
+        'deep-shadow': 'linear-gradient(180deg, rgba(5, 5, 5, 0.82) 0%, rgba(69, 10, 10, 0.55) 55%, rgba(5, 5, 5, 0.95) 100%)'
+      };
+
+      const NETWORK_LABELS = {
+        facebook: 'فيسبوك',
+        instagram: 'إنستغرام',
+        linkedin: 'لينكدإن',
+        x: 'إكس (X)',
+        youtube: 'يوتيوب'
+      };
+
+      const CLUB_FALLBACK_SVG =
+        'data:image/svg+xml;charset=utf-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">' +
+            '<defs><radialGradient id="g1" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#090304"/></radialGradient></defs>' +
+            '<circle cx="80" cy="80" r="76" fill="url(#g1)" stroke="#ef4444" stroke-width="5"/>' +
+            '<circle cx="80" cy="80" r="65" fill="none" stroke="#fca5a5" stroke-width="1.5" stroke-opacity="0.45"/>' +
+            '<path d="M36 96 Q80 56 124 96" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>' +
+            '<text x="80" y="72" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="20" font-weight="900">BRIDGES</text>' +
+            '<text x="80" y="114" text-anchor="middle" fill="#fecaca" font-family="Arial,sans-serif" font-size="12" font-weight="700">MEDIA CLUB</text>' +
+          '</svg>'
+        );
+
+      const UNI_FALLBACK_SVG =
+        'data:image/svg+xml;charset=utf-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">' +
+            '<defs><radialGradient id="u1" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#14532d"/><stop offset="100%" stop-color="#05110b"/></radialGradient></defs>' +
+            '<circle cx="80" cy="80" r="76" fill="url(#u1)" stroke="#22c55e" stroke-width="5"/>' +
+            '<circle cx="80" cy="80" r="65" fill="none" stroke="#86efac" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+            '<polygon points="80,34 118,52 80,70 42,52" fill="#bbf7d0" fill-opacity="0.9"/>' +
+            '<text x="80" y="96" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="15" font-weight="800">جامعة الأغواط</text>' +
+            '<text x="80" y="116" text-anchor="middle" fill="#86efac" font-family="Arial,sans-serif" font-size="11" font-weight="700">UNIV LAGHOUAT</text>' +
+          '</svg>'
+        );
+
+      window.__bridgesMemoryStore = window.__bridgesMemoryStore || {};
+      window.__bridgesPhotoDataCache = window.__bridgesPhotoDataCache || {};
+      let pendingAnnouncementPhotoDataUrl = '';
+      let pendingGalleryPhotoDataUrl = '';
+      let pendingGalleryVideoDataUrl = '';
+      let currentBgVideoObjectUrl = '';
+
+      function ensureUniqueGalleryPhotos(list) {
+        if (!Array.isArray(list)) return [];
+        const seenIds = new Set();
+        return list.map((item, index) => {
+          const baseItem = Object.assign({}, item || {});
+          let nextId = String(baseItem.id || '').trim();
+          if (!nextId || seenIds.has(nextId)) {
+            nextId = 'ph_' + Date.now() + '_' + index + '_' + Math.random().toString(36).slice(2, 8);
+          }
+          seenIds.add(nextId);
+          baseItem.id = nextId;
+          if (Array.isArray(baseItem.photos)) {
+            baseItem.photos = baseItem.photos.slice(0, 1);
+          }
+          return baseItem;
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeExternalUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        if (/^(https?:\/\/|data:|blob:)/i.test(val)) return val;
+        return 'https://' + val;
+      }
+
+      function readJsonStorage(key, fallback) {
+        const memVal = Object.prototype.hasOwnProperty.call(window.__bridgesMemoryStore, key)
+          ? window.__bridgesMemoryStore[key]
+          : undefined;
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(memVal) && Array.isArray(parsed) && memVal.length > parsed.length) {
+              return memVal;
+            }
+            return parsed;
+          }
+        } catch (_) {}
+        if (memVal !== undefined) return memVal;
+        return fallback;
+      }
+
+      function writeJsonStorage(key, value) {
+        window.__bridgesMemoryStore[key] = value;
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function readTextStorage(key) {
+        try {
+          const v = localStorage.getItem(key);
+          if (v && v.trim()) return v.trim();
+        } catch (_) {}
+        return (window.__bridgesMemoryStore[key] || '').trim();
+      }
+
+      function writeTextStorage(key, val) {
+        window.__bridgesMemoryStore[key] = val || '';
+        try {
+          if (val) localStorage.setItem(key, val);
+          else localStorage.removeItem(key);
+        } catch (_) {}
+      }
+
+      function safeGetAdmin() {
+        try {
+          return localStorage.getItem(ADMIN_KEY) === '1';
+        } catch (_) {
+          return Boolean(window.__bridgesFallbackAdminMode);
+        }
+      }
+
+      function safeSetAdmin(val) {
+        window.__bridgesFallbackAdminMode = Boolean(val);
+        try {
+          localStorage.setItem(ADMIN_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
+
+      function isAdminAuthorized() {
+        return Boolean(document.body.classList.contains('admin-active') || safeGetAdmin());
+      }
+
+      function syncAdminVisibility() {
+        const active = isAdminAuthorized();
+        document.querySelectorAll('.admin-only').forEach((el) => {
+          if (el.tagName === 'INPUT' && el.type === 'file') {
+            el.disabled = !active;
+            if (active) {
+              el.classList.remove('hidden');
+            } else {
+              el.classList.add('hidden');
+            }
+            return;
+          }
+          if (active) {
+            el.classList.remove('hidden');
+            el.style.removeProperty('display');
+          } else {
+            el.classList.add('hidden');
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+        const toggleBtn = document.getElementById('toggleAdminModeBtn');
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          toggleBtn.textContent = active ? 'وضع المشرف: مفعل' : 'وضع المشرف: مغلق';
+        }
+      }
+
+      function applyAdminState(nextActive) {
+        safeSetAdmin(Boolean(nextActive));
+        document.body.classList.toggle('admin-active', Boolean(nextActive));
+        syncAdminVisibility();
+        restoreAllLogos();
+      }
+
+      // تشغيل الفيديو الثابت في الخلفية وتطبيق تدرج الأوفرلاي
+      function applyFixedBackgroundVideo(srcUrl, isBlobUrl) {
+        const videoEl = document.getElementById('siteFixedBgVideo');
+        if (!videoEl) return;
+        const cleanSrc = String(srcUrl || '').trim() || DEFAULT_BG_VIDEO_URL;
+        if (isBlobUrl) {
+          if (currentBgVideoObjectUrl && currentBgVideoObjectUrl !== cleanSrc) {
+            try { URL.revokeObjectURL(currentBgVideoObjectUrl); } catch (_) {}
+          }
+          currentBgVideoObjectUrl = cleanSrc;
+        }
+        videoEl.muted = true;
+        videoEl.loop = true;
+        videoEl.playsInline = true;
+        videoEl.onerror = function () {
+          if (videoEl.getAttribute('data-fallback-applied') === '1') return;
+          videoEl.setAttribute('data-fallback-applied', '1');
+          videoEl.src = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+          videoEl.load();
+          const p = videoEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        };
+        if (videoEl.getAttribute('src') !== cleanSrc) {
+          videoEl.removeAttribute('data-fallback-applied');
+          videoEl.src = cleanSrc;
+          videoEl.load();
+        }
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+
+      function applyFixedBackgroundOverlay(cfg) {
+        const gradientEl = document.getElementById('siteFixedGradientOverlay');
+        const scrimEl = document.getElementById('siteFixedScrimOverlay');
+        const merged = Object.assign({ preset: 'crimson-noir', overlayOpacity: 82, scrimOpacity: 32 }, cfg || {});
+        if (gradientEl) {
+          gradientEl.style.background = BG_GRADIENTS[merged.preset] || BG_GRADIENTS['crimson-noir'];
+          gradientEl.style.opacity = String(Math.max(0.1, Math.min(1, Number(merged.overlayOpacity) / 100)));
+        }
+        if (scrimEl) {
+          const sAlpha = Math.max(0, Math.min(0.85, Number(merged.scrimOpacity) / 100));
+          scrimEl.style.backgroundColor = `rgba(0, 0, 0, ${sAlpha})`;
+        }
+      }
+
+      function compressImageFileToDataUrl(file, maxDim, quality, callback) {
+        if (!file || typeof callback !== 'function') return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const rawDataUrl = ev && ev.target && typeof ev.target.result === 'string' ? ev.target.result : '';
+          if (!rawDataUrl) { callback(''); return; }
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const limit = maxDim || 1100;
+              let w = img.naturalWidth || img.width || 800;
+              let h = img.naturalHeight || img.height || 600;
+              if (w > limit || h > limit) {
+                if (w >= h) { h = Math.round((h * limit) / w); w = limit; }
+                else { w = Math.round((w * limit) / h); h = limit; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) { callback(rawDataUrl); return; }
+              ctx.drawImage(img, 0, 0, w, h);
+              const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              callback(canvas.toDataURL(outType, typeof quality === 'number' ? quality : 0.82) || rawDataUrl);
+            } catch (_) {
+              callback(rawDataUrl);
+            }
+          };
+          img.onerror = function () { callback(rawDataUrl); };
+          img.src = rawDataUrl;
+        };
+        reader.onerror = function () { callback(''); };
+        reader.readAsDataURL(file);
+      }
+
+      function applyLogoToAllTargets(kind, dataUrlOrUrl) {
+        const cleanVal = String(dataUrlOrUrl || '').trim();
+        if (kind === 'club') {
+          if (cleanVal && cleanVal !== CLUB_FALLBACK_SVG) writeTextStorage(CLUB_LOGO_KEY, cleanVal);
+          else if (!cleanVal) writeTextStorage(CLUB_LOGO_KEY, '');
+          const targetSrc = cleanVal || CLUB_FALLBACK_SVG;
+          document.querySelectorAll('#clubLogoHeader, #clubLogoHero, #clubLogoDock, .fixed-logos-dock img:first-of-type').forEach((img) => {
+            img.classList.remove('hidden');
+            img.style.removeProperty('display');
+            img.onerror = function () { this.onerror = null; this.src = CLUB_FALLBACK_SVG; };
+            img.src = targetSrc;
+          });
+        } else if (kind === 'uni') {
+          if (cleanVal && cleanVal !== UNI_FALLBACK_SVG) writeTextStorage(UNI_LOGO_KEY, cleanVal);
+          else if (!cleanVal) writeTextStorage(UNI_LOGO_KEY, '');
+          const targetSrc = cleanVal || UNI_FALLBACK_SVG;
+          document.querySelectorAll('#uniLogoHeader, #uniLogoHero, #uniLogoDock, .fixed-logos-dock img:nth-of-type(2)').forEach((img) => {
+            img.classList.remove('hidden');
+            img.style.removeProperty('display');
+            img.onerror = function () { this.onerror = null; this.src = UNI_FALLBACK_SVG; };
+            img.src = targetSrc;
+          });
+        }
+      }
+
+      function restoreAllLogos() {
+        const savedClub = readTextStorage(CLUB_LOGO_KEY);
+        const savedUni = readTextStorage(UNI_LOGO_KEY);
+        applyLogoToAllTargets('club', savedClub || CLUB_FALLBACK_SVG);
+        applyLogoToAllTargets('uni', savedUni || UNI_FALLBACK_SVG);
+      }
+
+      function parseSocialMediaLink(rawUrl) {
+        const cleanUrl = normalizeExternalUrl(rawUrl);
+        if (!cleanUrl) return { url: '', platform: 'none', embedUrl: '', imagePreviewUrl: '', candidateImages: [] };
+
+        const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        if (ytMatch && ytMatch[1]) {
+          const thumb = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
+          return {
+            url: cleanUrl,
+            platform: 'youtube',
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+            imagePreviewUrl: thumb,
+            candidateImages: [thumb]
+          };
+        }
+
+        const igMatch = cleanUrl.match(/instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+        if (igMatch && igMatch[1]) {
+          const kind = igMatch[0].includes('/reel') ? 'reel' : 'p';
+          const mediaLarge = `https://www.instagram.com/${kind}/${igMatch[1]}/media/?size=l`;
+          const mediaMedium = `https://www.instagram.com/${kind}/${igMatch[1]}/media/?size=m`;
+          return {
+            url: cleanUrl,
+            platform: 'instagram',
+            embedUrl: `https://www.instagram.com/${kind}/${igMatch[1]}/embed/`,
+            imagePreviewUrl: mediaLarge,
+            candidateImages: [mediaLarge, mediaMedium]
+          };
+        }
+
+        if (/facebook\.com|fb\.watch/i.test(cleanUrl)) {
+          const isPostOrPhoto = /\/(posts|photo|photos)\//i.test(cleanUrl);
+          return {
+            url: cleanUrl,
+            platform: 'facebook',
+            embedUrl: isPostOrPhoto
+              ? `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(cleanUrl)}&show_text=true&width=500`
+              : `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(cleanUrl)}&show_text=false&width=560`,
+            imagePreviewUrl: '',
+            candidateImages: []
+          };
+        }
+
+        return { url: cleanUrl, platform: 'direct', embedUrl: '', imagePreviewUrl: cleanUrl, candidateImages: [cleanUrl] };
+      }
+
+      function collectItemImages(photoItem) {
+        const list = [];
+        const pushUnique = (u) => {
+          const clean = normalizeExternalUrl(u);
+          if (clean && !list.includes(clean)) list.push(clean);
+        };
+
+        const itemId = photoItem && photoItem.id ? String(photoItem.id) : '';
+        const byId = itemId && Object.prototype.hasOwnProperty.call(window.__bridgesPhotoDataCache, itemId)
+          ? window.__bridgesPhotoDataCache[itemId]
+          : '';
+        const directUrl = normalizeExternalUrl(photoItem && photoItem.url ? photoItem.url : '');
+        const firstArrayPhoto = photoItem && Array.isArray(photoItem.photos) && photoItem.photos.length > 0
+          ? normalizeExternalUrl(photoItem.photos[0])
+          : '';
+        const parsedFromOriginal = parseSocialMediaLink(photoItem && photoItem.originalUrl ? photoItem.originalUrl : '');
+        const parsedFromUrl = parseSocialMediaLink(directUrl);
+
+        pushUnique(byId);
+        if (directUrl && (/^data:image\//i.test(directUrl) || /^blob:/i.test(directUrl))) {
+          pushUnique(directUrl);
+        }
+        if (firstArrayPhoto && (/^data:image\//i.test(firstArrayPhoto) || /^blob:/i.test(firstArrayPhoto))) {
+          pushUnique(firstArrayPhoto);
+        }
+        (parsedFromOriginal.candidateImages || []).forEach(pushUnique);
+        (parsedFromUrl.candidateImages || []).forEach(pushUnique);
+        if (!/^data:image\//i.test(directUrl)) {
+          pushUnique(directUrl);
+        }
+        return list.slice(0, 1);
+      }
+
+      function renderGalleryPhotos() {
+        const track = document.getElementById('galleryPhotosScrollTrack');
+        const countEl = document.getElementById('galleryPhotosCount');
+        const rawPhotos = readJsonStorage(GALLERY_PHOTOS_KEY, []);
+        const photos = ensureUniqueGalleryPhotos(rawPhotos);
+        if (Array.isArray(rawPhotos) && rawPhotos.length > 0) {
+          writeJsonStorage(GALLERY_PHOTOS_KEY, photos);
+        }
+        if (countEl) countEl.textContent = `${photos.length} ${photos.length === 1 ? 'صورة' : 'صور'}`;
+        if (!track) return;
+
+        if (!Array.isArray(photos) || photos.length === 0) {
+          track.innerHTML = `
+            <div class="w-full rounded-2xl border border-red-500/25 bg-black/60 p-8 text-center text-xs text-red-200/70">
+              لا توجد صور مضافة في المعرض حالياً. يمكن للمشرف إضافة صور النشاطات والمنضمين من النموذج بالأعلى.
+            </div>
+          `;
+          return;
+        }
+
+        track.innerHTML = '';
+        const activeCacheIds = new Set();
+        photos.forEach((item, idx) => {
+          if (item && item.id) activeCacheIds.add(String(item.id));
+          const allImages = collectItemImages(item);
+          const directUploadedSrc = allImages.find((u) => /^data:image\//i.test(u) || /^blob:/i.test(u) || /\.(jpe?g|png|gif|webp)(\?.*)?$/i.test(u)) || '';
+          const src = directUploadedSrc || allImages[0] || '';
+          if (src && item && item.id) {
+            window.__bridgesPhotoDataCache[String(item.id)] = src;
+            item.url = src;
+            item.photos = [src];
+          }
+
+          const parsedLink = parseSocialMediaLink(item.originalUrl || item.url || '');
+          const article = document.createElement('article');
+          article.className = 'member-scroll-card vertical-glass-card rounded-2xl p-5';
+
+          let mediaHtml = '';
+          if (directUploadedSrc) {
+            mediaHtml = `
+              <div class="relative h-80 sm:h-96 w-full overflow-hidden rounded-xl border border-red-500/35 bg-neutral-950">
+                <img
+                  src="${escapeHtml(directUploadedSrc)}"
+                  alt="${escapeHtml(item.title || 'صورة من المعرض')}"
+                  class="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                  loading="eager"
+                />
+              </div>
+            `;
+          } else if (parsedLink.platform === 'instagram') {
+            mediaHtml = `
+              <div class="flex h-80 sm:h-96 w-full flex-col items-center justify-center gap-4 rounded-xl border border-red-500/35 bg-gradient-to-b from-[#1a0508] via-[#120305] to-[#070203] p-6 text-center">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/40 bg-red-950/70 text-2xl">📷</div>
+                <div class="space-y-1.5">
+                  <p class="text-sm font-extrabold text-red-100">منشور إنستغرام مرتبط بالمعرض</p>
+                  <p class="text-[11px] leading-5 text-red-200/70">يمكنك فتح المنشور مباشرة عبر الرابط الرسمي بالأسفل.</p>
+                </div>
+                ${parsedLink.url ? `<a href="${escapeHtml(parsedLink.url)}" target="_blank" rel="noopener noreferrer" class="btn-smooth inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">عرض المنشور على إنستغرام ↗</a>` : ''}
+              </div>
+            `;
+          } else if (parsedLink.embedUrl && parsedLink.platform !== 'instagram') {
+            mediaHtml = `
+              <div class="relative h-80 sm:h-96 w-full overflow-hidden rounded-xl border border-red-500/35 bg-neutral-950">
+                <iframe
+                  src="${escapeHtml(parsedLink.embedUrl)}"
+                  class="h-full w-full"
+                  style="border:0;"
+                  loading="lazy"
+                  allowfullscreen
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            `;
+          } else if (src) {
+            mediaHtml = `
+              <div class="relative h-80 sm:h-96 w-full overflow-hidden rounded-xl border border-red-500/35 bg-neutral-950">
+                <img
+                  src="${escapeHtml(src)}"
+                  alt="${escapeHtml(item.title || 'صورة من المعرض')}"
+                  class="h-full w-full object-cover"
+                  loading="eager"
+                />
+              </div>
+            `;
+          } else {
+            mediaHtml = `
+              <div class="flex h-80 sm:h-96 flex-col items-center justify-center rounded-xl border border-red-500/30 bg-red-950/35 p-5 text-center space-y-3">
+                <p class="text-xs font-bold text-red-100">منشور خارجي مرتبط بالمعرض</p>
+                ${parsedLink.url ? `<a href="${escapeHtml(parsedLink.url)}" target="_blank" rel="noopener noreferrer" class="btn-smooth inline-block rounded-lg bg-red-600/80 px-4 py-2 text-xs font-extrabold text-white hover:bg-red-500">فتح المنشور الأصلي ↗</a>` : ''}
+              </div>
+            `;
+          }
+
+          article.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">#${idx + 1}</span>
+                <span class="text-[11px] font-bold text-red-200/75">${escapeHtml(item.date || 'نشاط النادي')}</span>
+              </div>
+              ${mediaHtml}
+              <div class="pt-1">
+                <p class="text-xs leading-6 text-red-100/90">${escapeHtml(item.title || 'صورة نشاط')}</p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+              ${parsedLink.url ? `<a href="${escapeHtml(parsedLink.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-red-300 hover:text-white underline">فتح المنشور الأصلي ↗</a>` : '<span class="text-[11px] text-red-200/50">معرض النادي</span>'}
+              <button type="button" data-delete-gallery-photo="${idx}" class="admin-only btn-smooth rounded-lg border border-red-500/40 bg-red-950/70 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600 hover:text-white">
+                حذف الصورة
+              </button>
+            </div>
+          `;
+          track.appendChild(article);
+        });
+
+        Object.keys(window.__bridgesPhotoDataCache).forEach((cacheKey) => {
+          if (!activeCacheIds.has(String(cacheKey))) {
+            delete window.__bridgesPhotoDataCache[cacheKey];
+          }
+        });
+
+        syncAdminVisibility();
+        track.dispatchEvent(new Event('scroll'));
+      }
+
+      function renderGalleryVideos() {
+        const track = document.getElementById('galleryVideosScrollTrack');
+        const countEl = document.getElementById('galleryVideosCount');
+        const videos = readJsonStorage(GALLERY_VIDEOS_KEY, []);
+        if (countEl) countEl.textContent = `${videos.length} ${videos.length === 1 ? 'فيديو' : 'فيديوهات'}`;
+        if (!track) return;
+
+        if (!Array.isArray(videos) || videos.length === 0) {
+          track.innerHTML = `
+            <div class="w-full rounded-2xl border border-red-500/25 bg-black/60 p-8 text-center text-xs text-red-200/70">
+              لا توجد فيديوهات أو تغطيات مضافة حالياً. يمكن للمشرف إضافة مقاطع الفيديو والربورتاجات من النموذج بالأعلى.
+            </div>
+          `;
+          track.dispatchEvent(new Event('scroll'));
+          return;
+        }
+
+        track.innerHTML = '';
+        videos.forEach((vid, idx) => {
+          const rawSrc = normalizeExternalUrl(vid && vid.url ? vid.url : '');
+          const parsed = parseSocialMediaLink(rawSrc);
+          const isDirectVideoFile = /^data:video\//i.test(rawSrc) || /^blob:/i.test(rawSrc) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(rawSrc);
+
+          let mediaHtml = '';
+          if (isDirectVideoFile) {
+            mediaHtml = `
+              <div class="relative h-80 sm:h-96 w-full overflow-hidden rounded-xl border border-red-500/35 bg-neutral-950">
+                <video
+                  src="${escapeHtml(rawSrc)}"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="h-full w-full object-cover bg-black"
+                ></video>
+              </div>
+            `;
+          } else if (parsed.embedUrl) {
+            mediaHtml = `
+              <div class="relative h-80 sm:h-96 w-full overflow-hidden rounded-xl border border-red-500/35 bg-neutral-950">
+                <iframe
+                  src="${escapeHtml(parsed.embedUrl)}"
+                  class="h-full w-full"
+                  style="border:0;"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            `;
+          } else if (rawSrc) {
+            mediaHtml = `
+              <div class="flex h-80 sm:h-96 w-full flex-col items-center justify-center gap-4 rounded-xl border border-red-500/35 bg-gradient-to-b from-[#1a0508] via-[#120305] to-[#070203] p-6 text-center">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/40 bg-red-950/70 text-2xl">🎬</div>
+                <div class="space-y-1.5">
+                  <p class="text-sm font-extrabold text-red-100">تغطية فيديو مرتبطة بالمعرض</p>
+                  <p class="text-[11px] leading-5 text-red-200/70">افتح الرابط لمشاهدة التغطية الكاملة لأعضاء النادي.</p>
+                </div>
+                <a href="${escapeHtml(rawSrc)}" target="_blank" rel="noopener noreferrer" class="btn-smooth inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-red-700/30 hover:bg-red-500">مشاهدة الفيديو ↗</a>
+              </div>
+            `;
+          } else {
+            mediaHtml = `
+              <div class="flex h-80 sm:h-96 w-full items-center justify-center rounded-xl border border-red-500/30 bg-red-950/35 p-5 text-center text-xs text-red-200/70">
+                لا يتوفر رابط أو ملف صالح لهذا الفيديو.
+              </div>
+            `;
+          }
+
+          const article = document.createElement('article');
+          article.className = 'member-scroll-card vertical-glass-card rounded-2xl p-5';
+          article.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <span class="rounded-lg bg-red-950/70 px-2.5 py-1 text-xs font-extrabold text-red-300">#${idx + 1}</span>
+                <span class="text-[11px] font-bold text-red-200/75">${escapeHtml(vid.date || 'تغطية النادي')}</span>
+              </div>
+              ${mediaHtml}
+              <div class="pt-1">
+                <p class="text-xs leading-6 text-red-100/90">${escapeHtml(vid.title || 'فيديو تغطية')}</p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+              ${rawSrc && !/^data:video\//i.test(rawSrc) ? `<a href="${escapeHtml(rawSrc)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-red-300 hover:text-white underline">فتح مصدر الفيديو ↗</a>` : '<span class="text-[11px] text-red-200/50">تغطية مرئية</span>'}
+              <button type="button" data-delete-gallery-video="${idx}" class="admin-only btn-smooth rounded-lg border border-red-500/40 bg-red-950/70 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600 hover:text-white">
+                حذف الفيديو
+              </button>
+            </div>
+          `;
+          track.appendChild(article);
+        });
+
+        syncAdminVisibility();
+        track.dispatchEvent(new Event('scroll'));
+      }
+
+      function renderAnnouncements() {
+        const listEl = document.getElementById('announcementsList');
+        const countEl = document.getElementById('announcementsSectionCount');
+        const announcements = readJsonStorage(ANNOUNCEMENTS_KEY, []);
+        if (countEl) countEl.textContent = `${announcements.length} ${announcements.length === 1 ? 'إعلان' : 'إعلانات'}`;
+        if (!listEl) return;
+
+        if (!Array.isArray(announcements) || announcements.length === 0) {
+          listEl.innerHTML = `
+            <div class="sm:col-span-2 rounded-2xl border border-red-500/25 bg-black/60 p-6 text-center text-xs text-red-200/70">
+              لا توجد إعلانات أو دعوات منشورة حالياً.
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = '';
+        announcements.forEach((ann, idx) => {
+          const card = document.createElement('article');
+          card.className = 'interactive-card flex flex-col justify-between rounded-2xl border border-red-500/30 bg-black/75 p-5 space-y-3';
+          const photoHtml = ann.photo
+            ? `<img src="${escapeHtml(ann.photo)}" alt="${escapeHtml(ann.title || 'صورة الإعلان')}" class="h-40 w-full rounded-xl border border-red-500/25 object-cover" />`
+            : '';
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-950/80 pb-2">
+                <span class="rounded-lg bg-red-600/25 border border-red-500/40 px-2.5 py-0.5 text-[11px] font-extrabold text-red-200">${escapeHtml(ann.type || 'إعلان رسمي')}</span>
+                <span class="text-[11px] text-red-200/65">${escapeHtml(ann.date || '')}</span>
+              </div>
+              ${photoHtml}
+              <h3 class="text-sm font-black text-white">${escapeHtml(ann.title || '')}</h3>
+              <p class="text-xs leading-6 text-red-100/80">${escapeHtml(ann.body || '')}</p>
+            </div>
+            <div class="flex items-center justify-end border-t border-red-950/70 pt-2.5">
+              <button type="button" data-delete-announcement="${idx}" class="admin-only btn-smooth rounded-lg border border-red-500/40 bg-red-950/70 px-3 py-1 text-[11px] font-bold text-red-200 hover:bg-red-600 hover:text-white">
+                حذف الإعلان
+              </button>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+        syncAdminVisibility();
+      }
+
+      function updateApplicationsBadge() {
+        const badge = document.getElementById('applicationsCountBadge');
+        const apps = readJsonStorage(APPLICATIONS_KEY, []);
+        if (badge) badge.textContent = `الطلبات المسجلة: ${Array.isArray(apps) ? apps.length : 0}`;
+      }
+
+      function applySavedWorkshopPhotos() {
+        const map = readJsonStorage(WORKSHOPS_PHOTOS_KEY, {});
+        document.querySelectorAll('#workshops .workshop-photo-img').forEach((img, idx) => {
+          const savedSrc = map[String(idx)] || '';
+          if (savedSrc) {
+            img.src = savedSrc;
+            img.classList.remove('hidden');
+          } else {
+            img.removeAttribute('src');
+            img.classList.add('hidden');
+          }
+        });
+      }
+
+      function applyMemberPhotoAndFrame(idx, dataUrl, frameCfg) {
+        const card = document.querySelectorAll('.member-scroll-card')[Number(idx)];
+        if (!card) return;
+        const img = card.querySelector('.member-avatar-img');
+        const defaultPosY = String(idx) === '0' ? 15 : 50;
+        if (img && dataUrl) {
+          img.src = dataUrl;
+          card.classList.add('has-member-photo');
+          card.style.backgroundImage = `url("${dataUrl}")`;
+          if (String(idx) === '0') {
+            const presImg = document.getElementById('presidentWordAvatar');
+            if (presImg) presImg.src = dataUrl;
+          }
+        }
+        if (img && frameCfg) {
+          const cfg = Object.assign({ posX: 50, posY: defaultPosY, zoom: 100, shape: 'rounded-2xl' }, frameCfg);
+          img.style.objectPosition = `${cfg.posX}% ${cfg.posY}%`;
+          img.style.transform = `scale(${Number(cfg.zoom || 100) / 100})`;
+          img.classList.remove('rounded-2xl', 'rounded-full', 'rounded-none');
+          img.classList.add(cfg.shape || 'rounded-2xl');
+        }
+      }
+
+      function syncAllEmailsAndSocials() {
+        const emails = readJsonStorage(MEMBER_EMAILS_KEY, {});
+        const socials = readJsonStorage(MEMBER_SOCIALS_KEY, {});
+        const clubSocials = readJsonStorage(CLUB_SOCIALS_KEY, {});
+
+        document.querySelectorAll('.member-scroll-card').forEach((card, idx) => {
+          const emailVal = String(emails[String(idx)] || '').trim();
+          const emailInp = card.querySelector('.admin-email-input');
+          if (emailInp && document.activeElement !== emailInp) emailInp.value = emailVal;
+          const span = card.querySelector('.member-email-display span');
+          if (span) span.textContent = emailVal || 'غير محدد';
+
+          const socBox = card.querySelector('.member-socials-display');
+          if (socBox) {
+            socBox.innerHTML = '';
+            const mSoc = socials[String(idx)] || {};
+            Object.keys(NETWORK_LABELS).forEach((net) => {
+              const u = normalizeExternalUrl(mSoc[net]);
+              if (!u) return;
+              const a = document.createElement('a');
+              a.href = u;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = 'rounded-lg border border-red-500/35 bg-red-950/60 px-2.5 py-1 text-[10px] font-bold text-red-200 hover:bg-red-600/35 hover:text-white';
+              a.textContent = NETWORK_LABELS[net];
+              socBox.appendChild(a);
+            });
+          }
+        });
+
+        const clubMap = [
+          { net: 'facebook', linkId: 'clubFacebookLink', inputId: 'adminClubFacebookInput' },
+          { net: 'instagram', linkId: 'clubInstagramLink', inputId: 'adminClubInstagramInput' },
+          { net: 'youtube', linkId: 'clubYoutubeLink', inputId: 'adminClubYoutubeInput' },
+          { net: 'linkedin', linkId: 'clubLinkedinLink', inputId: 'adminClubLinkedinInput' }
+        ];
+        clubMap.forEach((item) => {
+          const rawVal = String(clubSocials[item.net] || '').trim();
+          const u = normalizeExternalUrl(rawVal);
+          const linkEl = document.getElementById(item.linkId);
+          const inpEl = document.getElementById(item.inputId);
+          if (inpEl && document.activeElement !== inpEl) inpEl.value = rawVal;
+          if (linkEl) {
+            if (u) { linkEl.href = u; linkEl.classList.remove('hidden'); }
+            else { linkEl.removeAttribute('href'); linkEl.classList.add('hidden'); }
+          }
+        });
+      }
+
+      function updateTrack3DTransforms(track) {
+        if (!track) return;
+        const mode = track.getAttribute('data-3d-style') || 'helical';
+        const cards = Array.from(track.querySelectorAll('.member-scroll-card, .workshop-3d-card, article'));
+        if (!cards.length) return;
+        const trackRect = track.getBoundingClientRect();
+        const trackCenter = trackRect.left + trackRect.width / 2;
+        const maxOffset = Math.max(trackRect.width * 0.65, 280);
+
+        cards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const cardCenter = rect.left + rect.width / 2;
+          const norm = Math.max(-1.5, Math.min(1.5, (cardCenter - trackCenter) / maxOffset));
+          const absNorm = Math.abs(norm);
+
+          let transformStr = '';
+          if (mode === 'cylindrical') {
+            transformStr = `perspective(1400px) rotateY(${norm * -18}deg) translateZ(${-absNorm * 70}px) scale(${Math.max(0.88, 1 - absNorm * 0.1)})`;
+          } else if (mode === 'circular') {
+            transformStr = `perspective(1400px) translateY(${absNorm * 18}px) rotateY(${norm * -14}deg) scale(${Math.max(0.86, 1 - absNorm * 0.12)})`;
+          } else {
+            transformStr = `perspective(1400px) translateY(${norm * 10}px) rotateY(${norm * -15}deg) rotateZ(${norm * 2}deg) scale(${Math.max(0.88, 1 - absNorm * 0.1)})`;
+          }
+          card.style.transform = transformStr;
+          card.style.opacity = String(Math.max(0.68, 1 - absNorm * 0.28));
+          card.classList.toggle('is-active-3d', absNorm < 0.25);
+        });
+      }
+
+      function scroll3DTrack(trackId, direction) {
+        const track = document.getElementById(trackId);
+        if (!track) return;
+        const cards = Array.from(track.querySelectorAll('.member-scroll-card, .workshop-3d-card, article'));
+        if (cards.length > 0) {
+          const trackRect = track.getBoundingClientRect();
+          const trackCenter = trackRect.left + trackRect.width / 2;
+          let closestIdx = 0;
+          let minDist = Infinity;
+          cards.forEach((card, idx) => {
+            const cardRect = card.getBoundingClientRect();
+            const dist = Math.abs((cardRect.left + cardRect.width / 2) - trackCenter);
+            if (dist < minDist) { minDist = dist; closestIdx = idx; }
+          });
+          const nextIdx = Math.max(0, Math.min(cards.length - 1, closestIdx + direction));
+          const targetCard = cards[nextIdx];
+          if (targetCard) {
+            const delta = (targetCard.getBoundingClientRect().left + targetCard.getBoundingClientRect().width / 2) - trackCenter;
+            track.scrollBy({ left: delta, behavior: 'smooth' });
+            return;
+          }
+        }
+        track.scrollBy({ left: direction * 340, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.glass-glow-horizontal-list').forEach((track) => {
+        track.addEventListener('scroll', () => updateTrack3DTransforms(track), { passive: true });
+        updateTrack3DTransforms(track);
+      });
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.glass-glow-horizontal-list').forEach(updateTrack3DTransforms);
+      }, { passive: true });
+
+      function openPasscodeModal() {
+        const modal = document.getElementById('adminPasscodeModal');
+        const input = document.getElementById('adminPasscodeInput');
+        const err = document.getElementById('adminPasscodeError');
+        if (!modal) return;
+        if (err) { err.textContent = ''; err.classList.add('hidden'); }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '9999', 'important');
+        if (input) { input.value = ''; setTimeout(() => { try { input.focus(); } catch (_) {} }, 30); }
+      }
+
+      function closePasscodeModal() {
+        const modal = document.getElementById('adminPasscodeModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.style.setProperty('display', 'none', 'important');
+      }
+
+      function openSiteSettingsModal() {
+        if (!isAdminAuthorized()) return;
+        const modal = document.getElementById('siteSettingsModal');
+        if (!modal) return;
+        const h1 = document.querySelector('#top h1');
+        const sub = document.querySelector('#top p');
+        const about = document.getElementById('aboutTextDisplay');
+        const pres = document.getElementById('presidentWordDisplay');
+        const emailTxt = document.getElementById('officialEmailText');
+        const savedBgCfg = readJsonStorage(FIXED_BG_OVERLAY_CFG_KEY, { preset: 'crimson-noir', overlayOpacity: 82, scrimOpacity: 32 });
+        if (document.getElementById('settingFixedBgVideoUrl')) {
+          const storedVid = readTextStorage(FIXED_BG_VIDEO_KEY);
+          document.getElementById('settingFixedBgVideoUrl').value = storedVid && !storedVid.startsWith('blob:') ? storedVid : '';
+        }
+        if (document.getElementById('settingBgGradientPreset')) document.getElementById('settingBgGradientPreset').value = savedBgCfg.preset || 'crimson-noir';
+        if (document.getElementById('settingBgOverlayOpacity')) document.getElementById('settingBgOverlayOpacity').value = savedBgCfg.overlayOpacity ?? 82;
+        if (document.getElementById('settingBgScrimOpacity')) document.getElementById('settingBgScrimOpacity').value = savedBgCfg.scrimOpacity ?? 32;
+        if (document.getElementById('settingHeroTitle') && h1) document.getElementById('settingHeroTitle').value = h1.textContent.trim();
+        if (document.getElementById('settingHeroSubtitle') && sub) document.getElementById('settingHeroSubtitle').value = sub.textContent.trim();
+        if (document.getElementById('settingAboutText') && about) document.getElementById('settingAboutText').value = about.textContent.trim();
+        if (document.getElementById('settingPresidentWord') && pres) document.getElementById('settingPresidentWord').value = pres.textContent.trim();
+        if (document.getElementById('settingOfficialEmail') && emailTxt) document.getElementById('settingOfficialEmail').value = emailTxt.textContent.trim();
+        if (document.getElementById('settingClubLogoUrl')) document.getElementById('settingClubLogoUrl').value = readTextStorage(CLUB_LOGO_KEY);
+        if (document.getElementById('settingUniLogoUrl')) document.getElementById('settingUniLogoUrl').value = readTextStorage(UNI_LOGO_KEY);
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '9999', 'important');
+      }
+
+      function closeSiteSettingsModal() {
+        const modal = document.getElementById('siteSettingsModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.style.setProperty('display', 'none', 'important');
+      }
+
+      function updateMuteButtonIcon(audioEl, muteBtn) {
+        if (!audioEl || !muteBtn) return;
+        const savedMuted = readTextStorage(BG_MUSIC_MUTED_KEY) === '1';
+        const hasSrc = Boolean(audioEl.getAttribute('src') || audioEl.src);
+        const isMuted = hasSrc ? Boolean(audioEl.muted || audioEl.paused) : savedMuted;
+        const unmutedIcon = document.getElementById('bgMusicUnmutedIcon');
+        const mutedIcon = document.getElementById('bgMusicMutedIcon');
+        if (unmutedIcon) unmutedIcon.classList.toggle('hidden', isMuted);
+        if (mutedIcon) mutedIcon.classList.toggle('hidden', !isMuted);
+        muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+      }
+
+      function applyBackgroundMusic(src, autoPlayAttempt) {
+        const audioEl = document.getElementById('siteBgMusicAudio');
+        const muteBtn = document.getElementById('bgMusicMuteBtn');
+        if (!audioEl || !muteBtn) return;
+        const cleanSrc = String(src || '').trim();
+        if (!cleanSrc) {
+          try { audioEl.pause(); } catch (_) {}
+          audioEl.removeAttribute('src');
+          try { audioEl.load(); } catch (_) {}
+          updateMuteButtonIcon(audioEl, muteBtn);
+          return;
+        }
+        if (audioEl.src !== cleanSrc) audioEl.src = cleanSrc;
+        const savedMuted = readTextStorage(BG_MUSIC_MUTED_KEY) === '1';
+        audioEl.muted = savedMuted;
+        audioEl.volume = 0.45;
+        if (!savedMuted && autoPlayAttempt) {
+          const p = audioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => updateMuteButtonIcon(audioEl, muteBtn));
+        }
+        updateMuteButtonIcon(audioEl, muteBtn);
+      }
+
+      document.addEventListener('click', (e) => {
+        const target = e.target && e.target.closest ? e.target.closest('button, a') : null;
+        if (!target) return;
+
+        if (target.id === 'toggleAdminModeBtn') {
+          e.preventDefault();
+          if (safeGetAdmin()) applyAdminState(false);
+          else openPasscodeModal();
+          return;
+        }
+
+        if (target.id === 'openSiteSettingsBtn') { e.preventDefault(); openSiteSettingsModal(); return; }
+        if (target.id === 'closeAdminPasscodeModalBtn' || target.id === 'cancelAdminPasscodeBtn') { e.preventDefault(); closePasscodeModal(); return; }
+        if (target.id === 'closeSiteSettingsBtn' || target.id === 'cancelSiteSettingsBtn') { e.preventDefault(); closeSiteSettingsModal(); return; }
+
+        if (target.id === 'prevMember3dBtn') { e.preventDefault(); scroll3DTrack('membersScrollTrack', -1); return; }
+        if (target.id === 'nextMember3dBtn') { e.preventDefault(); scroll3DTrack('membersScrollTrack', 1); return; }
+        if (target.id === 'prevWorkshop3dBtn') { e.preventDefault(); scroll3DTrack('workshopsScrollTrack', -1); return; }
+        if (target.id === 'nextWorkshop3dBtn') { e.preventDefault(); scroll3DTrack('workshopsScrollTrack', 1); return; }
+        if (target.id === 'prevPhoto3dBtn') { e.preventDefault(); scroll3DTrack('galleryPhotosScrollTrack', -1); return; }
+        if (target.id === 'nextPhoto3dBtn') { e.preventDefault(); scroll3DTrack('galleryPhotosScrollTrack', 1); return; }
+        if (target.id === 'prevVideo3dBtn') { e.preventDefault(); scroll3DTrack('galleryVideosScrollTrack', -1); return; }
+        if (target.id === 'nextVideo3dBtn') { e.preventDefault(); scroll3DTrack('galleryVideosScrollTrack', 1); return; }
+
+        if (target.hasAttribute('data-scroll-mode')) {
+          e.preventDefault();
+          const mode = target.getAttribute('data-scroll-mode') || 'helical';
+          const scope = target.closest('section') || document;
+          scope.querySelectorAll('[data-scroll-mode]').forEach((btn) => {
+            const sel = btn.getAttribute('data-scroll-mode') === mode;
+            btn.classList.toggle('border-red-400', sel);
+            btn.classList.toggle('bg-red-600/25', sel);
+            btn.classList.toggle('text-white', sel);
+            btn.classList.toggle('border-red-500/35', !sel);
+            btn.classList.toggle('bg-black', !sel);
+            btn.classList.toggle('text-red-200', !sel);
+          });
+          scope.querySelectorAll('.glass-glow-horizontal-list').forEach((track) => {
+            track.setAttribute('data-3d-style', mode);
+            updateTrack3DTransforms(track);
+          });
+          return;
+        }
+
+        if (target.id === 'uploadSettingBgVideoBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const fi = document.getElementById('settingBgVideoFile');
+          if (fi) { fi.disabled = false; fi.value = ''; fi.click(); }
+          return;
+        }
+
+        if (target.id === 'uploadSettingClubLogoBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const fi = document.getElementById('settingClubLogoFile');
+          if (fi) { fi.disabled = false; fi.value = ''; fi.click(); }
+          return;
+        }
+
+        if (target.id === 'uploadSettingUniLogoBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const fi = document.getElementById('settingUniLogoFile');
+          if (fi) { fi.disabled = false; fi.value = ''; fi.click(); }
+          return;
+        }
+
+        if (target.id === 'uploadAnnouncementPhotoBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const fi = document.getElementById('announcementPhotoInput');
+          if (fi) { fi.disabled = false; fi.value = ''; fi.click(); }
+          return;
+        }
+
+        const editMemberBtn = target.closest('[data-edit-member-photo]');
+        if (editMemberBtn) {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const idx = editMemberBtn.getAttribute('data-edit-member-photo');
+          const fi = document.querySelector(`.admin-photo-input[data-member-index="${idx}"]`);
+          if (fi) { fi.disabled = false; fi.value = ''; fi.click(); }
+          return;
+        }
+
+        if (target.id === 'saveSiteSettingsBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+
+          const bgVidUrlRaw = (document.getElementById('settingFixedBgVideoUrl')?.value || '').trim();
+          if (bgVidUrlRaw) {
+            const cleanVidUrl = normalizeExternalUrl(bgVidUrlRaw);
+            writeTextStorage(FIXED_BG_VIDEO_KEY, cleanVidUrl);
+            applyFixedBackgroundVideo(cleanVidUrl, false);
+          }
+
+          const nextBgCfg = {
+            preset: document.getElementById('settingBgGradientPreset')?.value || 'crimson-noir',
+            overlayOpacity: Number(document.getElementById('settingBgOverlayOpacity')?.value ?? 82),
+            scrimOpacity: Number(document.getElementById('settingBgScrimOpacity')?.value ?? 32)
+          };
+          writeJsonStorage(FIXED_BG_OVERLAY_CFG_KEY, nextBgCfg);
+          applyFixedBackgroundOverlay(nextBgCfg);
+
+          const clubUrl = (document.getElementById('settingClubLogoUrl')?.value || '').trim();
+          const uniUrl = (document.getElementById('settingUniLogoUrl')?.value || '').trim();
+          if (clubUrl) applyLogoToAllTargets('club', clubUrl);
+          if (uniUrl) applyLogoToAllTargets('uni', uniUrl);
+
+          const heroTitle = document.getElementById('settingHeroTitle')?.value;
+          if (typeof heroTitle === 'string' && heroTitle.trim()) {
+            const h1 = document.querySelector('#top h1');
+            if (h1) h1.textContent = heroTitle.trim();
+          }
+          const heroSub = document.getElementById('settingHeroSubtitle')?.value;
+          if (typeof heroSub === 'string' && heroSub.trim()) {
+            const p = document.querySelector('#top p');
+            if (p) p.textContent = heroSub.trim();
+          }
+          const aboutTxt = document.getElementById('settingAboutText')?.value;
+          if (typeof aboutTxt === 'string' && aboutTxt.trim()) {
+            const aboutEl = document.getElementById('aboutTextDisplay');
+            if (aboutEl) aboutEl.textContent = aboutTxt.trim();
+          }
+          const presTxt = document.getElementById('settingPresidentWord')?.value;
+          if (typeof presTxt === 'string' && presTxt.trim()) {
+            const presEl = document.getElementById('presidentWordDisplay');
+            if (presEl) presEl.textContent = presTxt.trim();
+          }
+          const emailVal = (document.getElementById('settingOfficialEmail')?.value || '').trim();
+          if (emailVal) {
+            const emailTxt = document.getElementById('officialEmailText');
+            const emailLink = document.getElementById('officialEmailLink');
+            if (emailTxt) emailTxt.textContent = emailVal;
+            if (emailLink) emailLink.href = 'mailto:' + emailVal;
+          }
+          const musicUrl = (document.getElementById('settingBgMusicUrl')?.value || '').trim();
+          if (musicUrl) {
+            writeTextStorage(BG_MUSIC_SRC_KEY, normalizeExternalUrl(musicUrl));
+            applyBackgroundMusic(normalizeExternalUrl(musicUrl), true);
+          }
+          const customCss = document.getElementById('settingCustomCss')?.value || '';
+          let styleTag = document.getElementById('adminCustomStyleTag');
+          if (!styleTag) {
+            styleTag = document.createElement('style');
+            styleTag.id = 'adminCustomStyleTag';
+            document.head.appendChild(styleTag);
+          }
+          styleTag.textContent = customCss;
+
+          const statusEl = document.getElementById('siteSettingsStatus');
+          if (statusEl) statusEl.textContent = 'تم حفظ وتطبيق إعدادات الموقع بنجاح.';
+          return;
+        }
+
+        if (target.id === 'bgMusicMuteBtn') {
+          e.preventDefault();
+          const audioEl = document.getElementById('siteBgMusicAudio');
+          if (!audioEl) return;
+          const currentlyMuted = readTextStorage(BG_MUSIC_MUTED_KEY) === '1';
+          const hasSrc = Boolean(audioEl.getAttribute('src') || audioEl.src);
+          const effectiveMuted = hasSrc ? Boolean(audioEl.muted || audioEl.paused) : currentlyMuted;
+          const nextMuted = !effectiveMuted;
+          writeTextStorage(BG_MUSIC_MUTED_KEY, nextMuted ? '1' : '0');
+          if (hasSrc) {
+            audioEl.muted = nextMuted;
+            if (!nextMuted) {
+              audioEl.volume = 0.45;
+              const p = audioEl.play();
+              if (p && typeof p.catch === 'function') p.catch(() => updateMuteButtonIcon(audioEl, target));
+            }
+          }
+          updateMuteButtonIcon(audioEl, target);
+          return;
+        }
+
+        if (target.id === 'uploadSettingBgMusicBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const fi = document.getElementById('settingBgMusicFile');
+          if (fi) { fi.disabled = false; fi.value = ''; fi.click(); }
+          return;
+        }
+
+        if (target.id === 'removeSettingBgMusicBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          writeTextStorage(BG_MUSIC_SRC_KEY, '');
+          applyBackgroundMusic('', false);
+          const lbl = document.getElementById('settingBgMusicFileName');
+          if (lbl) lbl.textContent = 'تمت إزالة الموسيقى';
+          return;
+        }
+
+        if (target.hasAttribute('data-delete-gallery-photo')) {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const idx = Number(target.getAttribute('data-delete-gallery-photo'));
+          const photos = readJsonStorage(GALLERY_PHOTOS_KEY, []);
+          const removed = photos[idx];
+          if (removed && removed.id && window.__bridgesPhotoDataCache[removed.id]) {
+            delete window.__bridgesPhotoDataCache[removed.id];
+          }
+          photos.splice(idx, 1);
+          writeJsonStorage(GALLERY_PHOTOS_KEY, photos);
+          renderGalleryPhotos();
+          return;
+        }
+
+        if (target.hasAttribute('data-delete-gallery-video')) {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const idx = Number(target.getAttribute('data-delete-gallery-video'));
+          const videos = readJsonStorage(GALLERY_VIDEOS_KEY, []);
+          videos.splice(idx, 1);
+          writeJsonStorage(GALLERY_VIDEOS_KEY, videos);
+          renderGalleryVideos();
+          return;
+        }
+
+        if (target.hasAttribute('data-delete-announcement')) {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const idx = Number(target.getAttribute('data-delete-announcement'));
+          const anns = readJsonStorage(ANNOUNCEMENTS_KEY, []);
+          anns.splice(idx, 1);
+          writeJsonStorage(ANNOUNCEMENTS_KEY, anns);
+          renderAnnouncements();
+          return;
+        }
+
+        if (target.id === 'exportGlobalJsonBtn') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            clubLogo: readTextStorage(CLUB_LOGO_KEY),
+            uniLogo: readTextStorage(UNI_LOGO_KEY),
+            fixedBgVideo: readTextStorage(FIXED_BG_VIDEO_KEY),
+            fixedBgOverlayCfg: readJsonStorage(FIXED_BG_OVERLAY_CFG_KEY, {}),
+            memberPhotos: readJsonStorage(MEMBER_PHOTOS_KEY, {}),
+            memberFrames: readJsonStorage(MEMBER_FRAMES_KEY, {}),
+            memberEmails: readJsonStorage(MEMBER_EMAILS_KEY, {}),
+            memberSocials: readJsonStorage(MEMBER_SOCIALS_KEY, {}),
+            clubSocials: readJsonStorage(CLUB_SOCIALS_KEY, {}),
+            announcements: readJsonStorage(ANNOUNCEMENTS_KEY, []),
+            galleryPhotos: readJsonStorage(GALLERY_PHOTOS_KEY, []),
+            galleryVideos: readJsonStorage(GALLERY_VIDEOS_KEY, []),
+            workshopPhotos: readJsonStorage(WORKSHOPS_PHOTOS_KEY, {}),
+            applications: readJsonStorage(APPLICATIONS_KEY, [])
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bridges-media-club-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          return;
+        }
+
+        const navTarget = target.getAttribute('data-target');
+        if (navTarget) {
+          const resolvedId = navTarget === 'team' ? 'membersScrollTrack' : navTarget;
+          const section = document.getElementById(resolvedId) || document.getElementById(navTarget);
+          if (section) {
+            e.preventDefault();
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el || !isAdminAuthorized()) return;
+
+        if (el.id === 'settingBgGradientPreset' || el.id === 'settingBgOverlayOpacity' || el.id === 'settingBgScrimOpacity') {
+          const nextCfg = {
+            preset: document.getElementById('settingBgGradientPreset')?.value || 'crimson-noir',
+            overlayOpacity: Number(document.getElementById('settingBgOverlayOpacity')?.value ?? 82),
+            scrimOpacity: Number(document.getElementById('settingBgScrimOpacity')?.value ?? 32)
+          };
+          writeJsonStorage(FIXED_BG_OVERLAY_CFG_KEY, nextCfg);
+          applyFixedBackgroundOverlay(nextCfg);
+          return;
+        }
+
+        if (el.classList && el.classList.contains('admin-email-input')) {
+          const card = el.closest('.member-scroll-card');
+          const allCards = Array.from(document.querySelectorAll('.member-scroll-card'));
+          const idx = el.getAttribute('data-member-index') || String(Math.max(0, allCards.indexOf(card)));
+          const map = readJsonStorage(MEMBER_EMAILS_KEY, {});
+          map[idx] = el.value.trim();
+          writeJsonStorage(MEMBER_EMAILS_KEY, map);
+          syncAllEmailsAndSocials();
+          return;
+        }
+
+        if (el.classList && el.classList.contains('member-social-input')) {
+          const idx = el.getAttribute('data-member-index');
+          const net = el.getAttribute('data-social-net');
+          if (!idx || !net) return;
+          const map = readJsonStorage(MEMBER_SOCIALS_KEY, {});
+          map[idx] = Object.assign({}, map[idx] || {}, { [net]: el.value.trim() });
+          writeJsonStorage(MEMBER_SOCIALS_KEY, map);
+          syncAllEmailsAndSocials();
+          return;
+        }
+
+        if (el.classList && el.classList.contains('club-social-input')) {
+          const map = readJsonStorage(CLUB_SOCIALS_KEY, {});
+          if (el.id === 'adminClubFacebookInput') map.facebook = el.value.trim();
+          if (el.id === 'adminClubInstagramInput') map.instagram = el.value.trim();
+          if (el.id === 'adminClubYoutubeInput') map.youtube = el.value.trim();
+          if (el.id === 'adminClubLinkedinInput') map.linkedin = el.value.trim();
+          writeJsonStorage(CLUB_SOCIALS_KEY, map);
+          syncAllEmailsAndSocials();
+          return;
+        }
+
+        if (el.classList && el.classList.contains('member-frame-control')) {
+          const idx = el.getAttribute('data-member-index');
+          const prop = el.getAttribute('data-frame-prop');
+          if (!idx || !prop) return;
+          const framesMap = readJsonStorage(MEMBER_FRAMES_KEY, {});
+          const defaultPosY = String(idx) === '0' ? 15 : 50;
+          const nextCfg = Object.assign({ posX: 50, posY: defaultPosY, zoom: 100, shape: 'rounded-2xl' }, framesMap[idx] || {}, { [prop]: el.value });
+          framesMap[idx] = nextCfg;
+          writeJsonStorage(MEMBER_FRAMES_KEY, framesMap);
+          const photosMap = readJsonStorage(MEMBER_PHOTOS_KEY, {});
+          applyMemberPhotoAndFrame(idx, photosMap[idx] || '', nextCfg);
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const input = e.target;
+        if (!input || input.tagName !== 'INPUT' || input.type !== 'file') return;
+
+        if (!isAdminAuthorized() && input.id !== 'adminGlobalJsonInput') {
+          e.preventDefault();
+          input.value = '';
+          return;
+        }
+
+        if (input.id === 'settingBgVideoFile') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const lbl = document.getElementById('settingBgVideoFileName');
+          if (lbl) lbl.textContent = file.name;
+          const blobUrl = URL.createObjectURL(file);
+          applyFixedBackgroundVideo(blobUrl, true);
+          const statusEl = document.getElementById('siteSettingsStatus');
+          if (statusEl) statusEl.textContent = `تم تشغيل الفيديو "${file.name}" كخلفية ثابتة متكررة.`;
+          return;
+        }
+
+        if (input.id === 'settingClubLogoFile') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const lbl = document.getElementById('settingClubLogoFileName');
+          if (lbl) lbl.textContent = file.name;
+          compressImageFileToDataUrl(file, 360, 0.85, (dataUrl) => {
+            if (dataUrl) applyLogoToAllTargets('club', dataUrl);
+          });
+          return;
+        }
+
+        if (input.id === 'settingUniLogoFile') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const lbl = document.getElementById('settingUniLogoFileName');
+          if (lbl) lbl.textContent = file.name;
+          compressImageFileToDataUrl(file, 360, 0.85, (dataUrl) => {
+            if (dataUrl) applyLogoToAllTargets('uni', dataUrl);
+          });
+          return;
+        }
+
+        if (input.id === 'settingBgMusicFile') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const lbl = document.getElementById('settingBgMusicFileName');
+          if (lbl) lbl.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (ev && ev.target && typeof ev.target.result === 'string') {
+              writeTextStorage(BG_MUSIC_SRC_KEY, ev.target.result);
+              writeTextStorage(BG_MUSIC_MUTED_KEY, '0');
+              applyBackgroundMusic(ev.target.result, true);
+            }
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        if (input.classList && input.classList.contains('admin-photo-input')) {
+          const file = input.files && input.files[0];
+          const idx = input.getAttribute('data-member-index');
+          if (!file || idx === null) return;
+          compressImageFileToDataUrl(file, 600, 0.84, (dataUrl) => {
+            if (!dataUrl) return;
+            const map = readJsonStorage(MEMBER_PHOTOS_KEY, {});
+            map[idx] = dataUrl;
+            writeJsonStorage(MEMBER_PHOTOS_KEY, map);
+            const framesMap = readJsonStorage(MEMBER_FRAMES_KEY, {});
+            applyMemberPhotoAndFrame(idx, dataUrl, framesMap[idx] || {});
+          });
+          return;
+        }
+
+        if (input.classList && input.classList.contains('admin-workshop-photo-input')) {
+          const file = input.files && input.files[0];
+          const wIdx = input.getAttribute('data-workshop-index');
+          if (!file || wIdx === null) return;
+          compressImageFileToDataUrl(file, 900, 0.82, (dataUrl) => {
+            if (!dataUrl) return;
+            const map = readJsonStorage(WORKSHOPS_PHOTOS_KEY, {});
+            map[String(wIdx)] = dataUrl;
+            writeJsonStorage(WORKSHOPS_PHOTOS_KEY, map);
+            applySavedWorkshopPhotos();
+          });
+          return;
+        }
+
+        if (input.id === 'announcementPhotoInput') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const lbl = document.getElementById('announcementPhotoFileName');
+          if (lbl) lbl.textContent = file.name;
+          compressImageFileToDataUrl(file, 1000, 0.82, (dataUrl) => {
+            pendingAnnouncementPhotoDataUrl = dataUrl;
+          });
+          return;
+        }
+
+        if (input.id === 'photoFileInput') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          pendingGalleryPhotoDataUrl = '';
+          const previewImgInit = document.getElementById('photoUploadPreviewImg');
+          if (previewImgInit) previewImgInit.removeAttribute('src');
+
+          const lbl = document.getElementById('photoSelectedFileName');
+          if (lbl) lbl.textContent = file.name;
+
+          const instantReader = new FileReader();
+          instantReader.onload = (ev) => {
+            if (ev && ev.target && typeof ev.target.result === 'string' && ev.target.result) {
+              pendingGalleryPhotoDataUrl = ev.target.result;
+              const previewBox = document.getElementById('photoUploadPreviewBox');
+              const previewImg = document.getElementById('photoUploadPreviewImg');
+              if (previewBox && previewImg) {
+                previewImg.src = pendingGalleryPhotoDataUrl;
+                previewBox.classList.remove('hidden');
+              }
+            }
+          };
+          instantReader.readAsDataURL(file);
+
+          compressImageFileToDataUrl(file, 1100, 0.84, (dataUrl) => {
+            if (dataUrl) {
+              pendingGalleryPhotoDataUrl = dataUrl;
+              const previewBox = document.getElementById('photoUploadPreviewBox');
+              const previewImg = document.getElementById('photoUploadPreviewImg');
+              if (previewBox && previewImg) {
+                previewImg.src = dataUrl;
+                previewBox.classList.remove('hidden');
+              }
+            }
+          });
+          return;
+        }
+
+        if (input.id === 'videoFileInput') {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const lbl = document.getElementById('videoSelectedFileName');
+          if (lbl) lbl.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (ev && ev.target && typeof ev.target.result === 'string') {
+              pendingGalleryVideoDataUrl = ev.target.result;
+            }
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        if (input.id === 'adminGlobalJsonInput') {
+          if (!isAdminAuthorized()) return;
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(String(ev.target.result || '{}'));
+              if (parsed.clubLogo) writeTextStorage(CLUB_LOGO_KEY, parsed.clubLogo);
+              if (parsed.uniLogo) writeTextStorage(UNI_LOGO_KEY, parsed.uniLogo);
+              if (parsed.fixedBgVideo) {
+                writeTextStorage(FIXED_BG_VIDEO_KEY, parsed.fixedBgVideo);
+                applyFixedBackgroundVideo(parsed.fixedBgVideo, false);
+              }
+              if (parsed.fixedBgOverlayCfg) {
+                writeJsonStorage(FIXED_BG_OVERLAY_CFG_KEY, parsed.fixedBgOverlayCfg);
+                applyFixedBackgroundOverlay(parsed.fixedBgOverlayCfg);
+              }
+              if (parsed.memberPhotos) writeJsonStorage(MEMBER_PHOTOS_KEY, parsed.memberPhotos);
+              if (parsed.memberFrames) writeJsonStorage(MEMBER_FRAMES_KEY, parsed.memberFrames);
+              if (parsed.memberEmails) writeJsonStorage(MEMBER_EMAILS_KEY, parsed.memberEmails);
+              if (parsed.memberSocials) writeJsonStorage(MEMBER_SOCIALS_KEY, parsed.memberSocials);
+              if (parsed.clubSocials) writeJsonStorage(CLUB_SOCIALS_KEY, parsed.clubSocials);
+              if (Array.isArray(parsed.announcements)) writeJsonStorage(ANNOUNCEMENTS_KEY, parsed.announcements);
+              if (Array.isArray(parsed.galleryPhotos)) writeJsonStorage(GALLERY_PHOTOS_KEY, parsed.galleryPhotos);
+              if (Array.isArray(parsed.galleryVideos)) writeJsonStorage(GALLERY_VIDEOS_KEY, parsed.galleryVideos);
+              if (parsed.workshopPhotos) writeJsonStorage(WORKSHOPS_PHOTOS_KEY, parsed.workshopPhotos);
+              if (Array.isArray(parsed.applications)) writeJsonStorage(APPLICATIONS_KEY, parsed.applications);
+
+              restoreAllLogos();
+              renderGalleryPhotos();
+              renderGalleryVideos();
+              renderAnnouncements();
+              applySavedWorkshopPhotos();
+              syncAllEmailsAndSocials();
+              updateApplicationsBadge();
+            } catch (_) {}
+          };
+          reader.readAsText(file);
+        }
+      });
+
+      document.addEventListener('submit', (e) => {
+        const form = e.target;
+        if (!form || form.tagName !== 'FORM') return;
+
+        if (form.id === 'adminPasscodeForm') {
+          e.preventDefault();
+          const input = document.getElementById('adminPasscodeInput');
+          const err = document.getElementById('adminPasscodeError');
+          const val = (input && input.value ? input.value : '').trim();
+          if (PASSCODES.includes(val)) {
+            applyAdminState(true);
+            closePasscodeModal();
+          } else if (err) {
+            err.textContent = 'كلمة السر غير صحيحة.';
+            err.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (form.id === 'addGalleryPhotoForm') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const titleInp = document.getElementById('photoTitleInput');
+          const urlInp = document.getElementById('photoUrlInput');
+          const fileInp = document.getElementById('photoFileInput');
+          const msgEl = document.getElementById('photoGalleryMessage');
+          const title = (titleInp && titleInp.value ? titleInp.value : '').trim() || 'منشور نشاط النادي';
+          const rawUrl = (urlInp && urlInp.value ? urlInp.value : '').trim();
+          const previewImgSrc = (document.getElementById('photoUploadPreviewImg')?.getAttribute('src') || '').trim();
+          const chosenSrc = pendingGalleryPhotoDataUrl || previewImgSrc || normalizeExternalUrl(rawUrl);
+
+          const savePhotoEntry = (finalSrc) => {
+            const existingPhotos = ensureUniqueGalleryPhotos(readJsonStorage(GALLERY_PHOTOS_KEY, []));
+            const uniqueId = 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+            const newItem = {
+              id: uniqueId,
+              title,
+              url: finalSrc,
+              photos: finalSrc ? [finalSrc] : [],
+              originalUrl: rawUrl && !rawUrl.startsWith('data:') ? normalizeExternalUrl(rawUrl) : '',
+              date: new Date().toLocaleDateString('ar-DZ')
+            };
+            if (finalSrc) {
+              window.__bridgesPhotoDataCache[uniqueId] = finalSrc;
+            }
+            const nextPhotos = [newItem, ...existingPhotos];
+            writeJsonStorage(GALLERY_PHOTOS_KEY, nextPhotos);
+            renderGalleryPhotos();
+
+            pendingGalleryPhotoDataUrl = '';
+            if (titleInp) titleInp.value = '';
+            if (urlInp) urlInp.value = '';
+            if (fileInp) fileInp.value = '';
+            const fileLbl = document.getElementById('photoSelectedFileName');
+            if (fileLbl) fileLbl.textContent = 'لم يتم اختيار ملف بعد';
+            const previewBox = document.getElementById('photoUploadPreviewBox');
+            const previewImg = document.getElementById('photoUploadPreviewImg');
+            if (previewBox) previewBox.classList.add('hidden');
+            if (previewImg) previewImg.removeAttribute('src');
+            if (msgEl) msgEl.textContent = 'تمت إضافة المنشور إلى المعرض بنجاح.';
+          };
+
+          if (chosenSrc) { savePhotoEntry(chosenSrc); return; }
+          if (fileInp && fileInp.files && fileInp.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (ev) => savePhotoEntry(ev && ev.target && typeof ev.target.result === 'string' ? ev.target.result : '');
+            reader.readAsDataURL(fileInp.files[0]);
+            return;
+          }
+          if (msgEl) msgEl.textContent = 'يرجى اختيار ملف صورة أو إدخال رابط صالح.';
+          return;
+        }
+
+        if (form.id === 'addGalleryVideoForm') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const titleInp = document.getElementById('videoTitleInput');
+          const urlInp = document.getElementById('videoUrlInput');
+          const msgEl = document.getElementById('videoGalleryMessage');
+          const title = (titleInp && titleInp.value ? titleInp.value : '').trim();
+          const rawUrl = (urlInp && urlInp.value ? urlInp.value : '').trim();
+          const chosenSrc = pendingGalleryVideoDataUrl || normalizeExternalUrl(rawUrl);
+          if (!title || !chosenSrc) {
+            if (msgEl) msgEl.textContent = 'يرجى إدخال عنوان الفيديو ورابطه أو رفع ملف فيديو.';
+            return;
+          }
+          const videos = readJsonStorage(GALLERY_VIDEOS_KEY, []);
+          videos.unshift({ id: 'vid_' + Date.now(), title, url: chosenSrc, date: new Date().toLocaleDateString('ar-DZ') });
+          writeJsonStorage(GALLERY_VIDEOS_KEY, videos);
+          renderGalleryVideos();
+          pendingGalleryVideoDataUrl = '';
+          if (titleInp) titleInp.value = '';
+          if (urlInp) urlInp.value = '';
+          const fileLbl = document.getElementById('videoSelectedFileName');
+          if (fileLbl) fileLbl.textContent = 'لم يتم اختيار ملف فيديو بعد';
+          if (msgEl) msgEl.textContent = 'تمت إضافة الفيديو إلى المعرض بنجاح.';
+          return;
+        }
+
+        if (form.id === 'addAnnouncementForm') {
+          e.preventDefault();
+          if (!isAdminAuthorized()) return;
+          const typeInp = document.getElementById('announcementTypeInput');
+          const dateInp = document.getElementById('announcementDateInput');
+          const titleInp = document.getElementById('announcementTitleInput');
+          const bodyInp = document.getElementById('announcementMainBodyInput');
+          const msgEl = document.getElementById('announcementFormMessage');
+          const title = (titleInp && titleInp.value ? titleInp.value : '').trim();
+          const body = (bodyInp && bodyInp.value ? bodyInp.value : '').trim();
+          if (!title || !body) {
+            if (msgEl) msgEl.textContent = 'يرجى ملء عنوان الإعلان وتفاصيله.';
+            return;
+          }
+          const anns = readJsonStorage(ANNOUNCEMENTS_KEY, []);
+          anns.unshift({
+            id: 'ann_' + Date.now(),
+            type: (typeInp && typeInp.value) || 'إعلان رسمي',
+            date: (dateInp && dateInp.value.trim()) || new Date().toLocaleDateString('ar-DZ'),
+            title,
+            body,
+            photo: pendingAnnouncementPhotoDataUrl || ''
+          });
+          writeJsonStorage(ANNOUNCEMENTS_KEY, anns);
+          renderAnnouncements();
+          pendingAnnouncementPhotoDataUrl = '';
+          if (dateInp) dateInp.value = '';
+          if (titleInp) titleInp.value = '';
+          if (bodyInp) bodyInp.value = '';
+          const lbl = document.getElementById('announcementPhotoFileName');
+          if (lbl) lbl.textContent = 'لم يتم اختيار صورة';
+          if (msgEl) msgEl.textContent = 'تم نشر الإعلان بنجاح.';
+          return;
+        }
+
+        if (form.id === 'joinClubForm') {
+          e.preventDefault();
+          const name = (document.getElementById('applicantName')?.value || '').trim();
+          const regNo = (document.getElementById('applicantRegistrationNumber')?.value || '').trim();
+          const email = (document.getElementById('applicantEmail')?.value || '').trim();
+          const specialty = (document.getElementById('applicantSpecialty')?.value || '').trim();
+          const track = (document.getElementById('applicantTrack')?.value || '').trim();
+          const message = (document.getElementById('applicantMessage')?.value || '').trim();
+          const feedback = document.getElementById('joinFormFeedback');
+          if (!name || !regNo || !email || !specialty || !track) {
+            if (feedback) feedback.textContent = 'يرجى تعبئة جميع الحقول الإجبارية المطلوبة.';
+            return;
+          }
+          const apps = readJsonStorage(APPLICATIONS_KEY, []);
+          apps.unshift({
+            id: 'app_' + Date.now(),
+            name,
+            regNo,
+            email,
+            specialty,
+            track,
+            message,
+            submittedAt: new Date().toLocaleString('ar-DZ')
+          });
+          writeJsonStorage(APPLICATIONS_KEY, apps);
+          updateApplicationsBadge();
+          form.reset();
+          if (feedback) feedback.textContent = 'تم إرسال وتسجيل طلب انضمامك بنجاح، شكراً لاهتمامك بنادي جسور.';
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePasscodeModal();
+          closeSiteSettingsModal();
+        }
+      });
+
+      // تهيئة جميع الأنظمة عند التحميل
+      applyAdminState(safeGetAdmin());
+      restoreAllLogos();
+      applyFixedBackgroundOverlay(readJsonStorage(FIXED_BG_OVERLAY_CFG_KEY, { preset: 'crimson-noir', overlayOpacity: 82, scrimOpacity: 32 }));
+      applyFixedBackgroundVideo(readTextStorage(FIXED_BG_VIDEO_KEY) || DEFAULT_BG_VIDEO_URL, false);
+
+      try {
+        const revealTargets = Array.from(document.querySelectorAll('main > section, #presidentWord'));
+        if ('IntersectionObserver' in window && revealTargets.length > 0) {
+          revealTargets.forEach((sec, index) => {
+            sec.classList.add('section-reveal-ready');
+            sec.style.animationDelay = `${Math.min(index * 70, 280)}ms`;
+          });
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('section-reveal-visible');
+                  entry.target.classList.remove('section-reveal-ready');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+          );
+          revealTargets.forEach((sec) => observer.observe(sec));
+          setTimeout(() => {
+            revealTargets.forEach((sec) => {
+              const r = sec.getBoundingClientRect();
+              if (r.top < window.innerHeight * 1.15) {
+                sec.classList.add('section-reveal-visible');
+                sec.classList.remove('section-reveal-ready');
+              }
+            });
+          }, 350);
+        }
+      } catch (_) {}
+
+      applySavedWorkshopPhotos();
+      const savedMemberPhotos = readJsonStorage(MEMBER_PHOTOS_KEY, {});
+      const savedMemberFrames = readJsonStorage(MEMBER_FRAMES_KEY, {});
+      for (let i = 0; i < 7; i++) {
+        applyMemberPhotoAndFrame(i, savedMemberPhotos[String(i)] || '', savedMemberFrames[String(i)] || {});
+      }
+      syncAllEmailsAndSocials();
+      renderGalleryPhotos();
+      renderGalleryVideos();
+      renderAnnouncements();
+      updateApplicationsBadge();
+      const savedMusic = readTextStorage(BG_MUSIC_SRC_KEY);
+      if (savedMusic) applyBackgroundMusic(savedMusic, false);
+      else updateMuteButtonIcon(document.getElementById('siteBgMusicAudio'), document.getElementById('bgMusicMuteBtn'));
+    })();
+  </script>
+  <script>
+    document.addEventListener('submit', async function(e) {
+  const form = e.target;
+  if (form.id !== 'joinClubForm') return;
+  e.preventDefault();
+  
+  const payload = {
+    fullName: document.getElementById('fullName')?.value || '',
+    registrationNumber: document.getElementById('regNumber')?.value || '',
+    major: document.getElementById('major')?.value || '',
+    email: document.getElementById('email')?.value || '',
+    bio: document.getElementById('bio')?.value || ''
+  };
+
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycbzQklUq_u4lEEKvttYSx_AgcKCrqv_G1ZZy7Kyak09jbyVewDaoBdNwlOqQG-G8gC1ERA/exec", {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    alert('تم إرسال طلب الانضمام بنجاح.');
+    form.reset();
+  } catch (err) {
+    alert('حدث خطأ، يرجى المحاولة لاحقاً.');
+  }
+});
+  </script>
+</body>
+</html>
